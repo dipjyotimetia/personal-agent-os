@@ -83,8 +83,7 @@ type ApprovalRequest struct {
 // RequestTx inserts the pending approval for the locked action r inside the
 // broker's proposal transaction (r must be in proposed state and lock-held).
 func RequestTx(ctx context.Context, tx store.DBTX, r actionledger.Row, req ApprovalRequest) (contracts.UUID, error) {
-	if req.ActionID != r.ID || req.Digest != r.Digest || req.PolicyRevision != r.PolicyRevision ||
-		(req.Severity != "standard" && req.Severity != "high_risk") || req.ExpiresAt.After(r.ExpiresAt) {
+	if !validRequest(r, req) {
 		return contracts.UUID{}, ErrInvalid
 	}
 	id := contracts.NewV7()
@@ -695,4 +694,15 @@ func (s Sweeper) sweep(ctx context.Context, q string, args []any,
 		}
 	}
 	return n, nil
+}
+
+// validRequest checks that req exactly matches the locked action row. Expiry
+// is compared at the stored timestamptz precision (microseconds): the row's
+// expires_at was truncated on insert, so a nanosecond-precision request
+// expiry equal to it at microsecond precision is not "later". Any expiry
+// later at microsecond precision is still rejected.
+func validRequest(r actionledger.Row, req ApprovalRequest) bool {
+	return req.ActionID == r.ID && req.Digest == r.Digest && req.PolicyRevision == r.PolicyRevision &&
+		(req.Severity == "standard" || req.Severity == "high_risk") &&
+		!req.ExpiresAt.UTC().Truncate(time.Microsecond).After(r.ExpiresAt.UTC().Truncate(time.Microsecond))
 }

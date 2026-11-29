@@ -463,9 +463,12 @@ func (s *Service) proposeOne(ctx context.Context, tx store.DBTX, key contracts.S
 		}
 		atts = append(atts, contracts.Digest(d))
 	}
-	exp := s.now().Add(s.cfg.ApprovalTTL)
+	// Truncate to the DB timestamptz precision (microseconds): the action row
+	// stores expires_at truncated, and Linux clocks carry nanoseconds, so an
+	// untruncated value would compare as later than the stored one.
+	exp := s.now().Add(s.cfg.ApprovalTTL).UTC().Truncate(time.Microsecond)
 	if run.deadline.Before(exp) {
-		exp = run.deadline
+		exp = run.deadline.UTC().Truncate(time.Microsecond)
 	}
 	if !exp.After(s.now()) {
 		return none, ReasonRunNotActive, &capID, m.Version, nil
