@@ -101,3 +101,7 @@ Added in these stages once targets existed: `sessions.bot_id → bots` and `poli
 ## Down migrations
 
 Every Down section is DEV ONLY and refuses to run when its stage's tables hold rows. Production recovery is forward fix or fenced restore ([recovery runbook](../runbooks/recovery.md)); never a blind down with live data.
+
+## W0-02 usage notes
+
+W0-02 added no grants. Runtime use of the existing matrix: `pa_api` creates root runs and their `run.start` outbox event in one transaction and records cancellation (`runs.status/cancel_requested_at/revision` + `run.cancel` event); `pa_worker` runs the outbox dispatcher (SKIP LOCKED lease columns, `delivered_at`, `quarantined_at`), the workflow activities (`runs` status/terminal_reason, `run_steps`, `artifact_blobs`/`artifacts` for context and response refs, `inbox`) and reads `system_state`. Integration tests open or move the fence only through a `pa_supervisor` login (`UPDATE system_state ... revision = revision + 1`), the same CAS path a supervisor halt/resume uses; no production code path bypasses the fence check, and the system still installs halted.
