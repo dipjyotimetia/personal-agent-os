@@ -14,3 +14,4 @@ Proposed design baseline, not signed-off runtime choices. Use the [template](000
 | [ADR-008](008-single-host-and-independent-recovery.md) | Single host and independent recovery | Proposed |
 | [ADR-009](009-excluded-high-risk-capabilities.md) | Excluded high-risk capabilities | Proposed |
 | [ADR-010](010-declarative-artifact-rendering.md) | Declarative artifact rendering | Proposed |
+| [ADR-011](011-toolchain-and-version-pins.md) | Toolchain and version pins | Proposed |
