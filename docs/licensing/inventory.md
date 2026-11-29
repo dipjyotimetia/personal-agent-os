@@ -39,3 +39,33 @@ From `go.mod`/`go list -deps ./...` after `go mod tidy` (2026-11-29). License re
 | golang.org/x/text | v0.44.0 | BSD-3-Clause | transitive (pgx) |
 
 `go.mod` now declares `go 1.26.0` (raised from `1.26` by `go get`, required by goose v3.30.2); toolchain stays go1.27.4. Test-only modules of dependencies (e.g. goose's sqlite drivers) appear in `go.sum` but are not compiled into this module.
+
+## Modules added by W0-02 (Temporal SDK)
+
+Resolved by `go get go.temporal.io/sdk@v1.52.0` + `go mod tidy` (2026-11-29); license read from the LICENSE file of the exact version in the local module cache (header matched by hand, no SBOM tool yet). Enforced by `internal/archtest` `approvedModules`; only `internal/store`, `internal/runtime` and the test-fake package `internal/runtime/runtimetest` import third-party packages directly.
+
+| Module | Version | License | Use |
+|---|---|---|---|
+| go.temporal.io/sdk | v1.52.0 | MIT | direct (internal/runtime) |
+| go.temporal.io/api | v1.64.3 | MIT | direct (internal/runtime, runtimetest) |
+| google.golang.org/protobuf | v1.36.12 | BSD-3-Clause | direct (runtimetest history walker); transitive |
+| google.golang.org/grpc | v1.85.0 | Apache-2.0 | transitive (SDK) |
+| google.golang.org/genproto/googleapis/api | v0.0.0-20261110000943-09e21b237f2c | Apache-2.0 | transitive |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20261110000943-09e21b237f2c | Apache-2.0 | transitive |
+| github.com/grpc-ecosystem/go-grpc-middleware/v2 | v2.3.2 | Apache-2.0 | transitive |
+| github.com/grpc-ecosystem/grpc-gateway/v2 | v2.22.0 | BSD-3-Clause | transitive |
+| github.com/gogo/protobuf | v1.3.2 | BSD-3-Clause | transitive |
+| github.com/nexus-rpc/sdk-go | v0.8.0 | MIT | transitive |
+| github.com/nexus-rpc/nexus-proto-annotations | v0.1.0 | **unverified: module ships no LICENSE file** | transitive (go.temporal.io/api/workflowservice); owner review required before release (ADR-011 B7) |
+| github.com/facebookgo/clock | v0.0.0-20150410010913-600d898af40a | MIT | transitive |
+| github.com/robfig/cron | v1.2.0 | MIT | transitive |
+| github.com/google/uuid | v1.6.0 | BSD-3-Clause | transitive (SDK); not used by this module's code |
+| github.com/stretchr/testify | v1.12.1 | MIT | linked via SDK internal test-suite support; direct only in `_test.go` |
+| github.com/stretchr/objx | v0.5.3 | MIT | transitive (testify) |
+| github.com/golang/mock | v1.6.0 | Apache-2.0 | transitive (SDK) |
+| go.yaml.in/yaml/v3 | v3.0.6 | MIT and Apache-2.0 (dual-file) | transitive |
+| golang.org/x/net | v0.62.0 | BSD-3-Clause | transitive (grpc) |
+| golang.org/x/sys | v0.50.0 | BSD-3-Clause | transitive |
+| golang.org/x/time | v0.3.0 | BSD-3-Clause | transitive |
+
+Container images used only by the integration harness (not distributed): `temporalio/server:1.32.2` and `temporalio/admin-tools:1.32.2` (image label `org.opencontainers.image.licenses=MIT`; digests in ADR-011), `pgvector/pgvector:0.8.7-pg18-trixie` (as W0-01).

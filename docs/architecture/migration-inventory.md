@@ -8,7 +8,8 @@ Executable inventory derived from the headers of [`migrations/*.sql`](../../migr
 - Every migration runs as `pa_migrator` (`SET ROLE`) with `search_path = pa`, in schema `pa`. M01 aborts unless that holds, the runtime roles exist and none is a member of `pa_migrator`.
 - Roles and schema come from the administrator-run [bootstrap](../../migrations/bootstrap/roles.sql) (not a Goose migration; `CREATE ROLE` needs privileges the migrator must not hold).
 - Tested database: PostgreSQL 18 (`pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa`). No extension is created by M01-M03. Other PostgreSQL majors are untested.
-- Temporal's own persistence/visibility schema is separate and not managed by Goose (W0-02).
+- Temporal's own persistence/visibility schema is separate and not managed by Goose. W0-02 sets it up with the supported `temporal-sql-tool` (`temporalio/admin-tools:1.32.2`, plugin `postgres12`: `setup-schema -v 0.0` then `update-schema -d schema/postgresql/v12/{temporal,visibility}/versioned`) in its own PostgreSQL 18 cluster, databases `temporal` (persistence schema 1.19, role `temporal_persistence`) and `temporal_visibility` (visibility schema 1.14, role `temporal_visibility`); no application role exists there and neither Temporal role can connect to the other database (`TestW0_02a_TemporalProductionShape`).
+- W0-02 needed **no application schema change**: it reuses `runs`, `run_steps`, `outbox`, `inbox` (00003) and the existing grants. Version 00004 (reserved for PA-02 `m03b`) remains unused.
 
 ## Inventory
 

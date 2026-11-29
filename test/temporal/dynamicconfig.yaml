@@ -1,0 +1,7 @@
+# Temporal server dynamic config for the W0-02 integration harness (test
+# only). Copied into the temporalio/server container before start.
+# Payload/ID limits are kept at or below server defaults; nothing here
+# relaxes a safety limit.
+limit.maxIDLength:
+  - value: 255
+    constraints: {}

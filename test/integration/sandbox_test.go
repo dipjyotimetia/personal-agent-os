@@ -26,7 +26,7 @@ func sbxProfiles() []sandbox.Profile {
 }
 
 // resume un-halts system_state as pa_supervisor at halt generation gen.
-func setFence(t *testing.T, sup *pgx.Conn, halted bool, gen int64) {
+func setSandboxFence(t *testing.T, sup *pgx.Conn, halted bool, gen int64) {
 	t.Helper()
 	mustExec(t, sup, `UPDATE system_state SET halted = $1, mutation_enabled = NOT $1, halt_generation = $2,
 		revision = revision + 1, reason_code = 'synthetic_test', updated_at = now()`, halted, gen)
@@ -85,7 +85,7 @@ func TestPA08_A03_DBLeaseFenceAndConstraints(t *testing.T) {
 	if err := ps.Insert(ctx, testLease(o, contracts.Fence{})); !errors.Is(err, sandbox.ErrStaleFence) {
 		t.Fatalf("insert while halted = %v, want ErrStaleFence", err)
 	}
-	setFence(t, supc, false, 1)
+	setSandboxFence(t, supc, false, 1)
 	if err := ps.Insert(ctx, testLease(o, contracts.Fence{HaltGeneration: 0})); !errors.Is(err, sandbox.ErrStaleFence) {
 		t.Fatalf("insert with stale fence = %v", err)
 	}
@@ -189,7 +189,7 @@ func TestPA08_UpgradeFromM03PreservesData(t *testing.T) {
 		t.Fatalf("version = %d", v)
 	}
 	supc := d.conn("pa_supervisor")
-	setFence(t, supc, false, 1)
+	setSandboxFence(t, supc, false, 1)
 	ps := sandbox.PGStore{DB: supc}
 	if err := ps.RegisterProfile(ctx, sbxProfiles()[0]); err != nil {
 		t.Fatal(err)
@@ -205,7 +205,7 @@ func TestPA08_A03_ConcurrentCASSingleWinner(t *testing.T) {
 	ctx := context.Background()
 	d := newDB(t, 0)
 	o := seedOwner(t, d)
-	setFence(t, d.conn("pa_supervisor"), false, 1)
+	setSandboxFence(t, d.conn("pa_supervisor"), false, 1)
 	ps := sandbox.PGStore{DB: d.conn("pa_supervisor")}
 	if err := ps.RegisterProfile(ctx, sbxProfiles()[0]); err != nil {
 		t.Fatal(err)
@@ -309,7 +309,7 @@ func TestPA08_A05_SupervisorTTLAndFenceWithRealDB(t *testing.T) {
 	d := newDB(t, 0)
 	o := seedOwner(t, d)
 	supc := d.conn("pa_supervisor")
-	setFence(t, supc, false, 1)
+	setSandboxFence(t, supc, false, 1)
 	db := &flakyDB{inner: supc}
 	var mu sync.Mutex
 	now := time.Now().UTC()
@@ -380,7 +380,7 @@ func TestPA08_A05_SupervisorTTLAndFenceWithRealDB(t *testing.T) {
 	if err != nil {
 		t.Fatalf("acquire after recovery: %v", err)
 	}
-	setFence(t, supc, true, 2)
+	setSandboxFence(t, supc, true, 2)
 	if _, err := sup.Renew(ctx, l2.ID, l2.Fence); contracts.CodeOf(err) != contracts.CodeHalted {
 		t.Fatalf("renew after halt = %v", err)
 	}
@@ -390,7 +390,7 @@ func TestPA08_A05_SupervisorTTLAndFenceWithRealDB(t *testing.T) {
 	if s, _ := dbState(l2.ID); s != "failed" {
 		t.Fatalf("db after halt = %s", s)
 	}
-	setFence(t, supc, false, 3)
+	setSandboxFence(t, supc, false, 3)
 	if _, err := sup.Acquire(ctx, req); contracts.CodeOf(err) != contracts.CodeConflict {
 		t.Fatalf("acquire with pre-halt fence = %v, want CONFLICT", err)
 	}

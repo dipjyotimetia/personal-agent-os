@@ -24,7 +24,7 @@ Candidate pins (proposed, each must be proven by actual tests before acceptance)
 | sqlc | v1.31.1 optional generate-time tool; decision deferred | module listed |
 | PostgreSQL | 18.x (image `pgvector/pgvector:0.8.7-pg18-trixie`, pin by digest at use) for test and production baseline; 19.0 deferred as too new | not yet run |
 | pgvector-go | v0.4.1, only with PA-12 embeddings | deferred |
-| Temporal | server 1.32.2 + `go.temporal.io/sdk` v1.52.0; separate persistence/visibility DBs in production, `start-dev` only for local tests | pair unverified |
+| Temporal | server 1.32.2 (`temporalio/server:1.32.2@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670`, multi-arch index) + schema tooling `temporalio/admin-tools:1.32.2@sha256:4a95866efba29d7e17ab012df5232795e8b0ad0f7d5f9d1ec4df321f7792a754` + `go.temporal.io/sdk` v1.52.0 (`go.temporal.io/api` v1.64.3); PostgreSQL 18 persistence (schema 1.19) and visibility (schema 1.14) databases with separate roles, plugin `postgres12`; no `start-dev` server in tests | pair verified on macOS arm64/Docker by W0-02 integration (start, schema, workflows, Continue-As-New, replay); Linux/CI unverified |
 | gVisor | runsc release-20261123.2 (`gvisor.tar.bz2`, aarch64 sha512 pinned in `scripts/isolation/run.sh`), platform systrap | runs in the nested dev VM (W0-04 evidence); production host and x86_64 unverified |
 | Node | 24 LTS line (upgrade host to latest v24 patch); only for future UI | unverified |
 | Real-Postgres tests | Docker container started by test harness/`make`, DSN via env; testcontainers-go v0.45.0 deferred (dependency weight) | pending |
@@ -39,10 +39,11 @@ Pins are candidates; dependency upgrades require compatibility evidence and inve
 Blockers recorded, not passes:
 - B1 — W0-04 real isolation: runsc requires Linux ≥ 5.6. This host is macOS. W0-04 ran runsc release-20261123.2 (systrap) inside a privileged Debian container on the Docker Desktop VM (linuxkit 7.0.14, aarch64) and recorded nested dev-VM evidence ([evidence/W0-04](../../evidence/W0-04/README.md)). That VM is not the PA-23 target profile: production-host isolation remains blocked. The release ships only a same-origin `.sha512` (no signature was verified); the digest is pinned in the runner script.
 - B2 — Real Postgres: no local server; tests depend on the Docker daemon (now running).
-- B3 — Temporal server/SDK pairing and pgvector on PG18 untested; prove by W0-02 integration/replay.
+- B3 — Temporal server/SDK pairing: verified by W0-02 ([evidence](../../evidence/W0-02/README.md)) on this host only (real server 1.32.2 started from the pinned image against PostgreSQL 18 with supported `temporal-sql-tool` schema setup, SDK 1.52.0 workers, replay of recorded histories). Still open: Linux amd64 CI run, PA-23 host profile, upgrade from an older server/schema. pgvector on PG18 still untested (PA-12).
+- B7 — Temporal Go SDK pulls `github.com/nexus-rpc/nexus-proto-annotations` v0.1.0, whose module ships no LICENSE file; license unverified, needs owner review before release ([inventory](../licensing/inventory.md)).
 - B4 — Chromium (OD-01) deferred to PA-09/G4.
 - B5 — Licenses read from upstream default branches; tagged versions and transitive deps must be inventoried once `go.mod` exists ([inventory](../licensing/inventory.md)).
 - B6 — PA-23 host profile (Linux server) not measured; development host differs.
 
 ## Change impact
-OD-01 partially addressed (versions identified, compatibility unproven). Affects W0-01b/c module setup, W0-02 Temporal, W0-04 sandbox. No gate changed.
+OD-01 partially addressed (versions identified, compatibility unproven). Affects W0-01b/c module setup, W0-02 Temporal (pair now verified on the development host), W0-04 sandbox. No gate changed.

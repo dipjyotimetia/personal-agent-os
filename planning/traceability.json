@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline": "V3-spec-v1.1-consolidated",
-  "note": "Acceptance traceability. Status stays pending unless every clause of a criterion is covered by tests that ran and passed (validate_docs allows pending/pass/fail/blocked/skipped); 'coverage: partial' marks criteria with executed passing tests that do not yet cover the full criterion. 'tests' lists file::TestName entries; 'test_path' is the primary file. W0-01d recorded evidence under evidence/W0-01. No pass claimed. AUD IDs map to integrated v1.1 cases. W0-04 recorded PA-08 evidence under evidence/W0-04 (nested dev VM only; production host blocked); 'blockers' lists environment blockers.",
+  "note": "Acceptance traceability. Status stays pending unless every clause of a criterion is covered by tests that ran and passed (validate_docs allows pending/pass/fail/blocked/skipped); 'coverage: partial' marks criteria with executed passing tests that do not yet cover the full criterion. 'tests' lists file::TestName entries; 'test_path' is the primary file. W0-01d recorded evidence under evidence/W0-01; W0-02 under evidence/W0-02; W0-04 under evidence/W0-04. No pass claimed. AUD IDs map to integrated v1.1 cases.",
   "criteria": [
     {
       "id": "PA-01-A01",
@@ -139,11 +139,18 @@
         "G0",
         "G1"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/runtime_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Real PostgreSQL + real Temporal 1.32.2: run+outbox commit atomically (rollback leaves neither); API commits and drops its connection without any Temporal call, four racing dispatchers produce exactly one claim and one start of agent/<runUUID>; a duplicate start is rejected; an ambiguous start (workflow already started, lease expired) is reconciled by describe-by-ID without a second execution; re-delivery after completion is skipped. Not yet covered: an OS-level process kill (simulated by connection close/state injection), uniqueness after Temporal retention expiry (relies on runs.temporal_workflow_id UNIQUE + terminal-skip, not exercised past retention), CI run on Linux. Not pass.",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_A01_RootRunOutboxAtomic",
+        "test/integration/runtime_test.go::TestPA02_A01_CrashAfterCommitBeforeStartOneWorkflow",
+        "test/integration/runtime_test.go::TestPA02_A01_AmbiguousStartReconciled",
+        "test/integration/runtime_test.go::TestPA02_DispatchFenceAndChildRules"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-02-A02",
@@ -152,11 +159,19 @@
         "G0",
         "G1"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/runtime_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Worker killed after the response commit but before ack: the retried attempt on a new worker reuses the committed response (same response_ref, one model call per step). Worker killed during the model call: the claimed attempt is UNKNOWN_EFFECT, never resent, run waits for reconciliation. Not covered: proposal ordinals and tool calls (proposals come from a synthetic ActionPort fake; PA-05/PA-06 ledger is W0-03), PA-03 reservation/usage records (PA-18). Not pass.",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_A02_CrashAfterResponseCommitBeforeAck",
+        "test/integration/runtime_test.go::TestPA02_A02_UnknownAttemptNotResent",
+        "test/integration/runtime_test.go::TestPA02_A03_ConcurrentStepCompletionCAS",
+        "internal/runtime/workflow_test.go::TestPA02_ErrorResultKeepsTypedError",
+        "internal/runtime/workflow_test.go::TestPA02_A04_CancelWaitingReconciliationUnknownNotRetried"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-02-A03",
@@ -165,11 +180,18 @@
         "G0",
         "G1"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/runtime_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Duplicate, foreign, early (pending) and concurrent wakeup signals advance the step once on a real server; inbox records each event once; decisions are read from the authoritative port; barrier timer expiry advances once; racing activity attempts give one step/model call/commit. Not covered: real PA-07 approvals and durable expiry (fake ActionPort), approval_id-bound wakeup events from the outbox (W0-03). Not pass.",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_A03_DuplicateSignalNoDoubleStep",
+        "test/integration/runtime_test.go::TestPA02_A03_ConcurrentStepCompletionCAS",
+        "internal/runtime/workflow_test.go::TestPA02_A03_DuplicateAndOutOfOrderSignalsAdvanceOnce",
+        "internal/runtime/workflow_test.go::TestPA02_A03_DecidedBeforeBarrierAndTimerExpiry"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-02-A04",
@@ -178,11 +200,22 @@
         "G0",
         "G1"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/runtime_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Cancel in queued (never started), running (in-flight model call recorded, nothing new dispatched), paused (halted), waiting_approval and waiting_reconciliation (unknown step left untouched) on real PostgreSQL + Temporal. Not covered: waiting_child (PA-15 child API not implemented), child/lease cancellation and unknown action preservation in the PA-06 ledger (W0-03). Not pass.",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_A04_CancelQueuedBeforeDispatch",
+        "test/integration/runtime_test.go::TestPA02_A04_CancelWaitingApprovalAndRunning",
+        "test/integration/runtime_test.go::TestPA02_A04_HaltPausesThenCancelOrResume",
+        "test/integration/runtime_test.go::TestPA02_A02_UnknownAttemptNotResent",
+        "internal/runtime/workflow_test.go::TestPA02_A04_CancelWaitingApproval",
+        "internal/runtime/workflow_test.go::TestPA02_A04_CancelWaitingReconciliationUnknownNotRetried",
+        "internal/runtime/workflow_test.go::TestPA02_A04_CancelPausedWhileHalted",
+        "internal/runtime/workflow_test.go::TestPA02_A04_CancelRequestedInDBBeforeStart"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-02-A05",
@@ -191,11 +224,21 @@
         "G0",
         "G1"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/runtime/replay_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Continue-As-New crosses 3 executions on a real server keeping workflow ID, run ID and step numbers (each step committed once), an approval after Continue-As-New resolves; recorded synthetic histories (test/fixtures/temporal) replay against current code, changed code/threshold fails replay (negative controls); static determinism guard. Not covered: histories from an older released code version (none exists yet; fixtures are this version's), worker versioning/build-ID rollout, approvals in the real PA-07 ledger. Not pass.",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_A05_ContinueAsNewPreservesIDsAndApprovals",
+        "test/integration/runtime_test.go::TestPA02_A05_ReplayNegativeControl",
+        "internal/runtime/replay_test.go::TestPA02_A05_ReplayRecordedHistories",
+        "internal/runtime/replay_test.go::TestPA02_A05_ReplayNegativeControlThreshold",
+        "internal/runtime/replay_test.go::TestPA02_A05_WorkflowSourceDeterminism",
+        "internal/runtime/workflow_test.go::TestPA02_A05_ContinueAsNewCarriesLogicalIDs",
+        "internal/runtime/workflow_test.go::TestPA02_A05_ContinueAsNewOnSDKSuggestion"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-02-A06",
@@ -204,11 +247,18 @@
         "G0",
         "G1"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/runtime_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Every decoded string/bytes field of every execution history is scanned: prompt/response canaries handled by activities never appear (negative control detects a planted canary). Temporal outage keeps the start durable with backoff; DB outage fails closed (no fence -> no model call, no start). Not covered: policy Authorizer at dispatch sinks (W0-03/W0-05) and failure-message review for future activities. Not pass.",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_A06_HistoryHasNoContent",
+        "test/integration/runtime_test.go::TestPA02_A06_TemporalOutageNoBypass",
+        "test/integration/runtime_test.go::TestPA02_A06_DBOutageFailsClosed",
+        "internal/runtime/replay_test.go::TestPA02_A05_ReplayRecordedHistories"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "AUD-02-T1",
@@ -217,11 +267,19 @@
         "G0",
         "G1"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/runtime_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Covered: crash between model claim and response (one step, no blind paid retry), crash after response, child rows never started by the dispatcher, replay of histories with an active approval barrier, cancellation. Not covered: crash between child row and child start via the PA-15 parent API (not implemented), direct-mode malicious tool proposal rejection (direct runs are not in this slice). Not pass.",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_DispatchFenceAndChildRules",
+        "test/integration/runtime_test.go::TestPA02_A02_CrashAfterResponseCommitBeforeAck",
+        "test/integration/runtime_test.go::TestPA02_A02_UnknownAttemptNotResent",
+        "test/integration/runtime_test.go::TestPA02_A05_ContinueAsNewPreservesIDsAndApprovals",
+        "test/integration/runtime_test.go::TestPA02_A04_CancelWaitingApprovalAndRunning"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-03-A01",
@@ -277,11 +335,16 @@
       "gate_candidates": [
         "G1"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/runtime_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Gateway-side semantics with the synthetic mock model only: committed result reused, crashed paid attempt left unknown and never resent. Not covered: PA-18 reservation retention and usage records, real gateway. Not pass.",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_A02_CrashAfterResponseCommitBeforeAck",
+        "test/integration/runtime_test.go::TestPA02_A02_UnknownAttemptNotResent"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-03-A06",
@@ -2039,11 +2102,16 @@
         "G5",
         "G6"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/runtime/replay_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Synthetic Temporal histories recorded from a real server are versioned fixtures replayed in the unit suite with activities absent (no endpoints). Not covered: fault-schedule fixtures and the PA-19 eval corpus. Not pass.",
+      "tests": [
+        "internal/runtime/replay_test.go::TestPA02_A05_ReplayRecordedHistories",
+        "internal/runtime/replay_test.go::TestPA02_A05_ReplayNegativeControlThreshold"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-19-A04",
@@ -2519,11 +2587,17 @@
         "G5",
         "G6"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/runtime_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Dispatch only: halted fence defers starts, stale fence quarantines them, halted refuses new root runs, unreadable fence fails closed. Not covered: readiness probes, credentials/grants/schema/network checks of a deployed process (no deployment yet). Not pass.",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_DispatchFenceAndChildRules",
+        "test/integration/runtime_test.go::TestPA02_A06_DBOutageFailsClosed",
+        "test/integration/runtime_test.go::TestPA02_A01_RootRunOutboxAtomic"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-23-A03",

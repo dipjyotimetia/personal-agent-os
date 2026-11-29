@@ -76,6 +76,8 @@ func run(m *testing.M) (int, error) {
 	if err := createLoginRoles(ctx); err != nil {
 		return 0, err
 	}
+	// W0-02: the Temporal stack is started lazily by needTemporal.
+	defer stopTemporal()
 	return m.Run(), nil
 }
 

@@ -60,12 +60,43 @@ var approvedModules = map[string]bool{
 	"go.uber.org/multierr":            true,
 	"golang.org/x/sync":               true,
 	"golang.org/x/text":               true,
+
+	// W0-02: go.temporal.io/sdk v1.52.0 (ADR-011, verified against server
+	// 1.32.2 by test/integration) and its transitive modules as resolved by
+	// go mod tidy. testify/objx/golang-mock are linked because the SDK's
+	// internal package carries its test-suite support; no production code
+	// in this module imports them.
+	"go.temporal.io/sdk":                              true,
+	"go.temporal.io/api":                              true,
+	"github.com/facebookgo/clock":                     true,
+	"github.com/gogo/protobuf":                        true,
+	"github.com/golang/mock":                          true,
+	"github.com/google/uuid":                          true,
+	"github.com/grpc-ecosystem/go-grpc-middleware/v2": true,
+	"github.com/grpc-ecosystem/grpc-gateway/v2":       true,
+	"github.com/nexus-rpc/nexus-proto-annotations":    true,
+	"github.com/nexus-rpc/sdk-go":                     true,
+	"github.com/robfig/cron":                          true,
+	"github.com/stretchr/objx":                        true,
+	"github.com/stretchr/testify":                     true,
+	"go.yaml.in/yaml/v3":                              true,
+	"golang.org/x/net":                                true,
+	"golang.org/x/sys":                                true,
+	"golang.org/x/time":                               true,
+	"google.golang.org/genproto/googleapis/api":       true,
+	"google.golang.org/genproto/googleapis/rpc":       true,
+	"google.golang.org/grpc":                          true,
+	"google.golang.org/protobuf":                      true,
 }
 
 // thirdPartyImporters are module packages (path relative to the module)
-// permitted to import third-party packages directly.
+// permitted to import third-party packages directly. W0-02 adds the PA-02
+// runtime (pgx + Temporal SDK) and its test-fake package (Temporal API
+// history types for the content scanner).
 var thirdPartyImporters = map[string]bool{
-	"/internal/store": true,
+	"/internal/store":               true,
+	"/internal/runtime":             true,
+	"/internal/runtime/runtimetest": true,
 }
 
 // rules returns violations for pkgs (the result of go list -deps -json).
@@ -189,6 +220,7 @@ func TestAUD01_T1_ImportDAG(t *testing.T) {
 		found[p.ImportPath] = true
 	}
 	for _, want := range []string{"/internal/contracts", "/internal/policy", "/internal/policy/policytest", "/internal/store", "/migrations",
+		"/internal/runtime", "/internal/runtime/runtimetest", "/internal/systemstate",
 		"/internal/sandbox", "/internal/sandbox/egress", "/cmd/pa-supervisor"} {
 		if !found[modulePath+want] {
 			t.Fatalf("expected package %s in go list output", modulePath+want)
