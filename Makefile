@@ -3,7 +3,7 @@ GO ?= go
 INTEGRATION_PKGS ?= ./test/integration/...
 TEMPORAL_TESTS ?= 'TestW0_02|TestPA02_A0|TestPA02_Dispatch'
 
-.PHONY: test test-integration test-temporal record-temporal-fixtures vet fmt-check migrate
+.PHONY: test test-integration test-isolation test-temporal record-temporal-fixtures vet fmt-check migrate
 
 ## Unit + race tests (no database required). Includes replay of the
 ## committed Temporal history fixtures (test/fixtures/temporal).
@@ -19,6 +19,12 @@ test:
 test-integration:
 	$(GO) test -race -count=1 -tags=integration $(INTEGRATION_PKGS)
 
+## W0-04 real Linux isolation (gVisor runsc, netns/nftables, cgroups, real
+## PostgreSQL) inside a privileged local dev container. Nested dev-VM
+## evidence only; NOT PA-23 production-host evidence. Requires Docker.
+test-isolation:
+	./scripts/isolation/run.sh
+
 ## Only the W0-02 Temporal/outbox integration tests.
 test-temporal:
 	$(GO) test -race -count=1 -tags=integration -run $(TEMPORAL_TESTS) $(INTEGRATION_PKGS)
@@ -32,6 +38,7 @@ record-temporal-fixtures:
 vet:
 	$(GO) vet ./...
 	$(GO) vet -tags=integration ./...
+	GOOS=linux $(GO) vet -tags=linux_isolation ./...
 
 fmt-check:
 	@test -z "$$(gofmt -l .)" || { gofmt -l .; exit 1; }
