@@ -96,11 +96,16 @@
       "gate_candidates": [
         "G0"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/archtest/invariants_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "docs/architecture/invariant-test-matrix.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Mapping and residual-risk documentation only. All twelve invariants are mapped in planning/invariants.json (guarded by the listed tests): 9 covered-partial by executed tests, 3 not-yet-implemented (INV-06 and INV-12 need the M04 action/approval transaction and ledger, W0-03; INV-11 needs budget, W0-05b) with planned acceptance IDs; environment limits (PA-23 production host, PA-08-A07 Chromium) are recorded as blockers. No invariant is fully covered, so the criterion is not met: 'explicitly blocked environmental evidence' covers only the host and browser limits, not unimplemented features. Not pass.",
+      "tests": [
+        "internal/archtest/invariants_test.go::TestPA01_A05_InvariantMapIsComplete",
+        "internal/archtest/invariants_test.go::TestPA01_A05_InvariantMapNegativeControl"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "AUD-01-T1",

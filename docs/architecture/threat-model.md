@@ -33,3 +33,5 @@ Single-owner personal platform. Assets: owner identity/passkeys, session cookies
 ## Residual risks
 
 Public GET can have effects; controlled retrieval not universal read-only. Authenticated site scripts may mutate state; no automation if effect not bounded/observable, human takeover separate. gVisor does not guarantee VM-equivalent isolation; host/root compromise can bypass local controls. LLM behavior probabilistic; deterministic policy, negative tests and independent evidence reduce not eliminate risk. External API accepted action cannot necessarily be reversed, provider charge may exceed estimate, revocation may fail remotely. Independent witness must itself be protected; compromised host plus off-host anchor remains residual. Backup retention means deletion not instant everywhere. Multi-user, adversarial arbitrary code, public sharing or payment requires new ADR/threat model; disabled baseline.
+
+Invariant-to-test mapping and per-invariant residual risks: [invariant test matrix](invariant-test-matrix.md) (PA-01-A05, partial).

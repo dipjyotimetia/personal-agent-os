@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "note": "INV-01..INV-12 to test mapping for PA-01-A05. status values: covered-partial (executed tests cover part of the invariant; 'planned' lists the acceptance IDs that must close the gap), not-yet-implemented (no test demonstrates the invariant; 'related_tests' are adjacent fragments only and do not count), environment-blocked (cannot run without an unavailable environment). 'tests' entries demonstrate part of the invariant statement. blockers prefixed ENV: are environmental, SCOPE: are unimplemented features. Guarded by internal/archtest/invariants_test.go; narrative in docs/architecture/invariant-test-matrix.md. Not a pass claim.",
+  "invariants": [
+    {
+      "invariant": "INV-01",
+      "statement": "Model, tool, child, persona and skill cannot widen authority.",
+      "owning_specs": [
+        "PA-01",
+        "PA-04",
+        "PA-05",
+        "PA-10",
+        "PA-13",
+        "PA-15",
+        "PA-22"
+      ],
+      "status": "covered-partial",
+      "tests": [
+        "internal/contracts/decode_test.go::TestPA01_A02_ForgedAdminPrincipalNotDecodable",
+        "internal/policy/authorizer_test.go::TestPA01_A02_ForgedPrincipalDenied",
+        "internal/policy/authorizer_test.go::TestPA01_A01_DenyTable",
+        "internal/policy/combine_test.go::TestPA01_A01_DenyDominanceExhaustive",
+        "internal/contracts/labels_test.go::TestPA04_DeriveNeverGainsAuthority",
+        "internal/contracts/types_test.go::TestPA15_ScopeIntersect",
+        "internal/sandbox/spec_test.go::TestPA08_A03_SpecHasNoPrivilegeOrHostAccess",
+        "internal/sandbox/spec_test.go::TestPA08_A03_RPCRejectsArbitraryImageMountPrivilege"
+      ],
+      "related_tests": [],
+      "planned": [
+        "PA-05-A01",
+        "PA-05-A02",
+        "PA-05-A04",
+        "AUD-05-T1",
+        "PA-10-A03",
+        "PA-13-A01",
+        "PA-15-A01"
+      ],
+      "planned_work": "W0-03a (typed mock capabilities), W0-05a; PA-10/13/15 at G2-G5",
+      "blockers": []
+    },
+    {
+      "invariant": "INV-02",
+      "statement": "Public research, offline code and authenticated browser are isolated; no private credentials in research or code; no general shell in the authenticated browser.",
+      "owning_specs": [
+        "PA-01",
+        "PA-04",
+        "PA-05",
+        "PA-08",
+        "PA-09",
+        "PA-11",
+        "PA-15"
+      ],
+      "status": "covered-partial",
+      "tests": [
+        "internal/sandbox/spec_test.go::TestPA08_A02_OfflineFromCreationSpec",
+        "internal/sandbox/supervisor_test.go::TestPA08_A02_ResearchGetsIsolatedNetworkCodeNever",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_ConnectTunnelDenied",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_ProxyEnvironmentIgnored",
+        "internal/sandbox/egress/proxy_test.go::TestPA08_A01_PrivateDestinationsDenied",
+        "internal/sandbox/egress/proxy_test.go::TestPA08_A01_DNSRebindingPinned",
+        "test/isolation/isolation_test.go::TestPA08_A02_OfflineSandboxHasNoEgress",
+        "test/isolation/isolation_test.go::TestPA08_A01_ResearchOnlyThroughProxy",
+        "test/isolation/isolation_test.go::TestPA08_A06_WorkspaceEscapesReal"
+      ],
+      "related_tests": [],
+      "planned": [
+        "PA-08-A07",
+        "PA-09-A01",
+        "PA-09-A02",
+        "PA-09-A03",
+        "PA-09-A05",
+        "PA-04-A03",
+        "PA-23-A05"
+      ],
+      "planned_work": "PA-23 production host run (blocks G0 for W0-04); PA-09 authenticated browser at G4; PA-08-A07 browser at G2/G4",
+      "blockers": [
+        "ENV: PA-23 production Linux target host not available; INV-02 isolation evidence is a nested Docker Desktop linuxkit VM with runsc systrap only (evidence/W0-04/README.md)",
+        "ENV: no Chromium/Playwright under runsc, PA-08-A07 blocked",
+        "SCOPE: PA-09 authenticated browser and PA-11 credential broker not implemented"
+      ]
+    },
+    {
+      "invariant": "INV-03",
+      "statement": "Independent integrity, confidentiality and residency labels and provenance propagate; a missing label denies transfer.",
+      "owning_specs": [
+        "PA-01",
+        "PA-03",
+        "PA-04",
+        "PA-08",
+        "PA-12",
+        "PA-13",
+        "PA-15",
+        "PA-17",
+        "PA-18",
+        "PA-21",
+        "PA-22"
+      ],
+      "status": "covered-partial",
+      "tests": [
+        "internal/contracts/labels_test.go::TestPA04_A01_JoinExhaustiveProperties",
+        "internal/contracts/labels_test.go::TestPA04_A01_JoinAssociative",
+        "internal/contracts/labels_test.go::TestPA04_A01_JoinSourceUnionSortedDedup",
+        "internal/contracts/labels_test.go::TestPA04_A01_JoinQuick",
+        "internal/contracts/labels_test.go::TestPA01_A01_UnknownLabelDenied",
+        "internal/policy/authorizer_test.go::TestPA01_A01_UnknownLabelDenied",
+        "internal/policy/authorizer_test.go::TestPA04_LabelsBoundToRule",
+        "internal/sandbox/workspace_test.go::TestPA08_A06_ExportLabelsAndCap",
+        "test/integration/constraints_test.go::TestAUD01_T1_NegativeConstraints",
+        "test/integration/constraints_test.go::TestPA01_A01_DBEnumParity"
+      ],
+      "related_tests": [],
+      "planned": [
+        "PA-04-A02",
+        "PA-04-A03",
+        "PA-04-A04",
+        "AUD-04-T1",
+        "PA-03-A01",
+        "PA-17-A07",
+        "PA-12-A01",
+        "PA-18-A05"
+      ],
+      "planned_work": "W0-05a (label joins, scoped refs and sinks); G1 local-only canary (PA-03-A01)",
+      "blockers": []
+    },
+    {
+      "invariant": "INV-04",
+      "statement": "Every mutation, sensitive disclosure or privileged config is typed and locally authorized at dispatch.",
+      "owning_specs": [
+        "PA-01",
+        "PA-02",
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-09",
+        "PA-10",
+        "PA-14",
+        "PA-16"
+      ],
+      "status": "covered-partial",
+      "tests": [
+        "internal/policy/authorizer_test.go::TestPA01_A01_MutationDisabledAfterReadOnlyResume",
+        "internal/policy/authorizer_test.go::TestPA01_A03_UnavailablePolicyDenied",
+        "internal/policy/authorizer_test.go::TestPA01_A03_DisabledGateDenied",
+        "internal/policy/authorizer_test.go::TestPA01_A03_PermanentGatesNeverEnable",
+        "internal/contracts/types_test.go::TestPA01_A01_UnknownTargetRejected",
+        "test/integration/constraints_test.go::TestPA01_PermanentGatesCannotBeEnabled",
+        "test/integration/runtime_test.go::TestPA02_DispatchFenceAndChildRules"
+      ],
+      "related_tests": [],
+      "planned": [
+        "PA-05-A01",
+        "PA-05-A03",
+        "PA-05-A05",
+        "AUD-05-T1",
+        "PA-06-A05",
+        "PA-07-A03",
+        "PA-16-A04"
+      ],
+      "planned_work": "W0-03a/b (broker lease dispatch, M04 action claim), W0-05d",
+      "blockers": []
+    },
+    {
+      "invariant": "INV-05",
+      "statement": "No blind retry of unknown external effect; external idempotency only from provider-specific evidence.",
+      "owning_specs": [
+        "PA-02",
+        "PA-03",
+        "PA-06",
+        "PA-10",
+        "PA-20"
+      ],
+      "status": "covered-partial",
+      "tests": [
+        "test/integration/runtime_test.go::TestPA02_A02_UnknownAttemptNotResent",
+        "internal/runtime/workflow_test.go::TestPA02_A04_CancelWaitingReconciliationUnknownNotRetried",
+        "test/integration/runtime_test.go::TestPA02_A02_CrashAfterResponseCommitBeforeAck",
+        "test/integration/runtime_test.go::TestPA02_A03_ConcurrentStepCompletionCAS"
+      ],
+      "related_tests": [],
+      "planned": [
+        "PA-06-A01",
+        "PA-06-A02",
+        "PA-06-A03",
+        "PA-06-A04",
+        "AUD-06-T1",
+        "PA-03-A05",
+        "PA-10-A05"
+      ],
+      "planned_work": "W0-03d (independent external-effect service and fault matrix); PA-03 at G1",
+      "blockers": []
+    },
+    {
+      "invariant": "INV-06",
+      "statement": "Exact immutable single-attempt authorization, expiry and current preconditions/fence.",
+      "owning_specs": [
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-16",
+        "PA-17",
+        "PA-20"
+      ],
+      "status": "not-yet-implemented",
+      "tests": [],
+      "related_tests": [
+        "internal/contracts/types_test.go::TestCapabilityLease",
+        "internal/contracts/types_test.go::TestPA01_A01_StaleFence",
+        "internal/runtime/workflow_test.go::TestPA02_A03_DecidedBeforeBarrierAndTimerExpiry",
+        "internal/runtime/workflow_test.go::TestPA02_A03_DuplicateAndOutOfOrderSignalsAdvanceOnce",
+        "test/integration/grants_test.go::TestPA01_A04_ImmutableRowsProtected"
+      ],
+      "planned": [
+        "PA-06-A03",
+        "PA-06-A05",
+        "PA-07-A01",
+        "PA-07-A02",
+        "PA-07-A03",
+        "PA-07-A05",
+        "AUD-07-T1",
+        "PA-20-A04"
+      ],
+      "planned_work": "W0-03b (M04 approval/action transaction), W0-03c (challenge and owner decision fixtures)",
+      "blockers": []
+    },
+    {
+      "invariant": "INV-07",
+      "statement": "Credentials are never model-visible; protected data obey sink and residency rules.",
+      "owning_specs": [
+        "PA-03",
+        "PA-04",
+        "PA-05",
+        "PA-08",
+        "PA-09",
+        "PA-10",
+        "PA-11",
+        "PA-12",
+        "PA-16",
+        "PA-17",
+        "PA-18",
+        "PA-20",
+        "PA-21"
+      ],
+      "status": "covered-partial",
+      "tests": [
+        "test/integration/grants_test.go::TestPA01_A04_WorkerSecretReadsDenied",
+        "test/integration/grants_test.go::TestPA01_A04_RuntimeDDLDenied",
+        "test/integration/runtime_test.go::TestPA02_A06_HistoryHasNoContent",
+        "internal/contracts/decode_test.go::TestAUD01_T1_DecodeStrictErrorsLeakNoPayload",
+        "internal/archtest/fixtures_test.go::TestAUD01_T1_SyntheticFixturesOnly",
+        "internal/archtest/fixtures_test.go::TestAUD01_T1_FixtureScanNegativeControl",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_ProxyEnvironmentIgnored"
+      ],
+      "related_tests": [],
+      "planned": [
+        "PA-11-A01",
+        "PA-11-A05",
+        "PA-03-A06",
+        "PA-04-A04",
+        "PA-09-A05",
+        "PA-16-A06",
+        "PA-18-A05",
+        "PA-17-A03"
+      ],
+      "planned_work": "W0-03 (mock credentials and broker role), W0-05a/c (sinks, safe telemetry); PA-11 secret store at G1/G4",
+      "blockers": []
+    },
+    {
+      "invariant": "INV-08",
+      "statement": "Delegation narrows scope, deadline and budget; results cannot grant authority.",
+      "owning_specs": [
+        "PA-02",
+        "PA-04",
+        "PA-14",
+        "PA-15",
+        "PA-22"
+      ],
+      "status": "covered-partial",
+      "tests": [
+        "internal/contracts/types_test.go::TestPA15_ScopeIntersect",
+        "internal/contracts/types_test.go::TestAUD01_T1_InvalidScopeRejected",
+        "internal/sandbox/supervisor_test.go::TestPA08_A03_QuotaOnlyNarrows",
+        "test/integration/runtime_test.go::TestPA02_DispatchFenceAndChildRules"
+      ],
+      "related_tests": [],
+      "planned": [
+        "PA-15-A01",
+        "PA-15-A03",
+        "PA-15-A05",
+        "PA-15-A06",
+        "AUD-15-T1",
+        "PA-14-A06",
+        "PA-04-A02"
+      ],
+      "planned_work": "PA-15 delegation at G5 (no W0 slice); W0-05a/b supply label and budget primitives",
+      "blockers": []
+    },
+    {
+      "invariant": "INV-09",
+      "statement": "Only reviewed, immutable revisions become active instructions, skills or policy.",
+      "owning_specs": [
+        "PA-01",
+        "PA-12",
+        "PA-13",
+        "PA-17",
+        "PA-21",
+        "PA-22"
+      ],
+      "status": "covered-partial",
+      "tests": [
+        "test/integration/constraints_test.go::TestPA01_A03_OneActivePolicyRevision",
+        "test/integration/grants_test.go::TestPA01_A04_ImmutableRowsProtected",
+        "internal/policy/authorizer_test.go::TestPA01_A03_UnavailablePolicyDenied"
+      ],
+      "related_tests": [],
+      "planned": [
+        "PA-13-A01",
+        "PA-13-A02",
+        "PA-13-A04",
+        "AUD-13-T1",
+        "PA-21-A04",
+        "PA-17-A05",
+        "PA-22-A04"
+      ],
+      "planned_work": "PA-13/21/22 at G3 (reviewed skill and policy publication); no W0 slice",
+      "blockers": []
+    },
+    {
+      "invariant": "INV-10",
+      "statement": "Halt and restore are checked at dispatch; startup is safe; independent witness; no replay of old mutations.",
+      "owning_specs": [
+        "PA-01",
+        "PA-02",
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-08",
+        "PA-11",
+        "PA-14",
+        "PA-16",
+        "PA-20"
+      ],
+      "status": "covered-partial",
+      "tests": [
+        "test/integration/constraints_test.go::TestPA20_InitialFenceHalted",
+        "internal/policy/authorizer_test.go::TestPA01_A01_InitialFenceHaltedDenies",
+        "internal/policy/authorizer_test.go::TestPA01_A01_StaleFenceDenied",
+        "test/integration/runtime_test.go::TestPA02_A04_HaltPausesThenCancelOrResume",
+        "test/integration/runtime_test.go::TestPA02_DispatchFenceAndChildRules",
+        "test/integration/runtime_test.go::TestPA02_A06_DBOutageFailsClosed",
+        "internal/runtime/workflow_test.go::TestPA02_HaltedPausesAndResumesOnlyWhenFenceOpen",
+        "internal/sandbox/supervisor_test.go::TestPA08_A05_HaltStopsAllWithoutDB",
+        "internal/sandbox/supervisor_test.go::TestPA08_A05_NoNewLeaseOnDBFailure",
+        "test/isolation/isolation_test.go::TestPA08_A05_TTLStopsOrphanAndFence",
+        "test/isolation/isolation_test.go::TestPA08_A05_KillSupervisorProcess"
+      ],
+      "related_tests": [],
+      "planned": [
+        "PA-20-A01",
+        "PA-20-A02",
+        "PA-20-A05",
+        "PA-20-A07",
+        "AUD-20-T1",
+        "PA-05-A03",
+        "PA-07-A06",
+        "PA-23-A07"
+      ],
+      "planned_work": "W0-05d (independent halt: DB plus local witness), W0-06a/b (backup manifest, witness, isolated restore)",
+      "blockers": [
+        "ENV: supervisor halt/TTL isolation tests are nested dev-VM evidence; PA-23 production host and systemd restart policy not available",
+        "SCOPE: independent witness and restore drill (PA-20) not implemented"
+      ]
+    },
+    {
+      "invariant": "INV-11",
+      "statement": "Atomic budget reserve before a paid call or child; unknown charges held; actual recorded.",
+      "owning_specs": [
+        "PA-03",
+        "PA-14",
+        "PA-15",
+        "PA-18",
+        "PA-22"
+      ],
+      "status": "not-yet-implemented",
+      "tests": [],
+      "related_tests": [],
+      "planned": [
+        "PA-18-A01",
+        "PA-18-A02",
+        "PA-18-A03",
+        "PA-18-A04",
+        "AUD-18-T1",
+        "PA-03-A04",
+        "PA-03-A05",
+        "PA-15-A03"
+      ],
+      "planned_work": "W0-05b (integer micro-USD reserve, parent earmark, unknown held, global slot)",
+      "blockers": []
+    },
+    {
+      "invariant": "INV-12",
+      "statement": "Evidence distinguishes requested, approved, attempted, confirmed, rejected, unknown and cancelled.",
+      "owning_specs": [
+        "PA-02",
+        "PA-06",
+        "PA-07",
+        "PA-16",
+        "PA-17",
+        "PA-18",
+        "PA-20"
+      ],
+      "status": "not-yet-implemented",
+      "tests": [],
+      "related_tests": [
+        "test/integration/runtime_test.go::TestPA02_A02_UnknownAttemptNotResent",
+        "internal/runtime/workflow_test.go::TestPA02_A04_CancelWaitingReconciliationUnknownNotRetried",
+        "internal/sandbox/supervisor_test.go::TestPA08_A04_DeathEvidenceRecorded"
+      ],
+      "planned": [
+        "PA-06-A07",
+        "PA-07-A07",
+        "PA-16-A04",
+        "PA-18-A06",
+        "PA-20-A02",
+        "PA-02-A04"
+      ],
+      "planned_work": "W0-03b/d (action ledger states, independent effect recorder), W0-05c (audit chain)",
+      "blockers": []
+    }
+  ]
+}
