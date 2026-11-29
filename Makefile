@@ -2,7 +2,7 @@
 GO ?= go
 INTEGRATION_PKGS ?= ./test/integration/...
 
-.PHONY: test test-integration vet fmt-check migrate
+.PHONY: test test-integration test-isolation vet fmt-check migrate
 
 ## Unit + race tests (no database required).
 test:
@@ -13,9 +13,16 @@ test:
 test-integration:
 	$(GO) test -race -count=1 -tags=integration $(INTEGRATION_PKGS)
 
+## W0-04 real Linux isolation (gVisor runsc, netns/nftables, cgroups, real
+## PostgreSQL) inside a privileged local dev container. Nested dev-VM
+## evidence only; NOT PA-23 production-host evidence. Requires Docker.
+test-isolation:
+	./scripts/isolation/run.sh
+
 vet:
 	$(GO) vet ./...
 	$(GO) vet -tags=integration ./...
+	GOOS=linux $(GO) vet -tags=linux_isolation ./...
 
 fmt-check:
 	@test -z "$$(gofmt -l .)" || { gofmt -l .; exit 1; }

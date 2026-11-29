@@ -48,6 +48,9 @@ S = SELECT, I = INSERT, U(cols) = column-level UPDATE, S(cols) = column-level SE
 | context_snapshots (PA-04) | S | S, I, U(invalidated_at) | — | — |
 | sink_policies (PA-04) | S, I | S | S | — |
 | release_grants (PA-04) | S, I | S, U(consumed_at, revision) | S, U(consumed_at, revision) | — |
+| sandbox_profiles (PA-08, global) | — | — | S | S, I |
+| sandbox_leases (PA-08) | — | — | S | S, I, U(state, expires_at, generation, last_heartbeat, workspace_ref, updated_at) |
+| sandbox_events (PA-08) | — | — | S | S, I |
 
 Secret-material rule (PA-01-A04 "worker secret reads"): `passkeys` and `auth_sessions` are API-only; worker/broker/supervisor have no privilege on them (table-level denial), and worker reads only four non-profile `users` columns (column-level). No secret-version tables exist yet; PA-11 (M08) adds broker-only ciphertext grants.
 
@@ -60,11 +63,12 @@ Column grants stop runtime roles; triggers stop every role, including the owner 
 - `artifact_blobs` digest/size/storage_key, `artifacts` content identity (owner, blob, run, media type, labels, sources, lineage) immutable.
 - `context_snapshots` frozen except a one-time `invalidated_at`.
 - `release_grants` immutable; `consumed_at` set exactly once with `revision + 1`.
+- `sandbox_profiles` rows immutable except `enabled`; `sandbox_leases` identity, fence, profile, digest and quota immutable, `generation` strictly increases, state transitions only provisioning→active/stopping/expired/failed, active→stopping/expired/failed, stopping→stopped/expired/failed, terminal rows immutable, no delete; `sandbox_events` append-only (00008, W0-04).
 - `system_state`: singleton, `halted AND mutation_enabled` impossible, generations never decrease, revision advances by exactly 1, no delete. Initial row: halted, mutations disabled, fence {restore_epoch 0, halt_generation 0}, revision 1.
 
 ## Global (owner-exempt) tables
 
-`artifact_blobs` (content addressed; a blob grants no access — access only through an owner `artifacts` row), `system_state`, `restore_epochs`, `feature_gates` (system release gates keyed by name, per PA-01 schema) and `inbox` (consumer dedupe metadata). `users` is the owner root (`owner_id = id`). Every other table has `owner_id NOT NULL`, `UNIQUE (owner_id, id)` and composite owner FKs.
+`artifact_blobs` (content addressed; a blob grants no access — access only through an owner `artifacts` row), `system_state`, `restore_epochs`, `feature_gates` (system release gates keyed by name, per PA-01 schema), `sandbox_profiles` (fixed host template revisions, W0-04) and `inbox` (consumer dedupe metadata). `users` is the owner root (`owner_id = id`). Every other table has `owner_id NOT NULL`, `UNIQUE (owner_id, id)` and composite owner FKs.
 
 ## Schema decisions where specs were ambiguous
 
@@ -77,6 +81,7 @@ Column grants stop runtime roles; triggers stop every role, including the owner 
 | Open-ended codes (`kind`, `reason_code`, `purpose`, `sink_kind`, `transform`, `subject_type`, `event_type`) use `pa_ident` format CHECK, not an enum | Specs do not fix the value sets; unknown values carry no authority (deny-first in policy code). |
 | Added `owner_id` to `auth_sessions`, `passkeys`, `run_steps`, `artifact_refs`, `context_snapshots`, `provenance_edges`, `outbox` | contracts.md requires owner_id + composite FK on every owner-scoped row. |
 | Added `auth_sessions.auth_method/uv_verified`, `outbox.event_id/schema_version/correlation_id/restore_epoch/halt_generation/quarantined_at`, `policy_revisions.retired_at`, `context_snapshots.invalidated_at` | Needed to materialise `contracts.AuthContext`, the event envelope, PA-20 stale-outbox quarantine and snapshot invalidation. |
+| `sandbox_profiles` key `(id, revision)` (PA-08 text: `id` PK) and lease FK on `(profile_id, profile_revision, domain, template_digest)`; `sandbox_leases.quota`/`ttl_ms` added; enabled auth profile and online code profile forbidden by CHECK | Safer restriction (W0-04): a lease pins the exact template digest and domain; auth stays disabled until G4; private code offline from creation. Flag for PA-08 owner. |
 | `policy_revisions.policy_ref` NOT NULL with FK added in M02 via NOT VALID + VALIDATE | Body must exist; a dangling pre-upgrade ref aborts M02 (`TestW0_01c_UpgradeDanglingRefFailsClosed`). |
 | `bots.active_revision` FK deferrable initially deferred | Circular with `bot_revisions.bot_id`; bot and first revision commit together. |
 | `release_grants.max_label` is a confidentiality level and CHECK `<> 'restricted'` | "no override of restricted credential"; full label match is FlowGuard logic. |

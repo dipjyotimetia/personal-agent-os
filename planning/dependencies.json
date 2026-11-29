@@ -124,25 +124,30 @@
         "PA-20",
         "PA-23"
       ],
-      "status": "planned",
+      "status": "in_review",
       "file": "phase-0/W0-04.md",
       "subtasks": [
         {
           "id": "W0-04a",
-          "status": "planned"
+          "status": "implemented"
         },
         {
           "id": "W0-04b",
-          "status": "planned"
+          "status": "implemented"
         },
         {
           "id": "W0-04c",
-          "status": "planned"
+          "status": "implemented"
         },
         {
           "id": "W0-04d",
-          "status": "planned"
+          "status": "partial"
         }
+      ],
+      "evidence_ref": "evidence/W0-04/README.md",
+      "blockers": [
+        "PA-23 production Linux target host unavailable: real-isolation evidence is nested dev-VM only (G0 stays blocked_pending_evidence)",
+        "PA-08-A07 Chromium/Playwright under runsc not attempted (bounded browser deferred to G2, authenticated browser G4)"
       ]
     },
     {

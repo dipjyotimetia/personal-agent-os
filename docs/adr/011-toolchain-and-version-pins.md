@@ -25,7 +25,7 @@ Candidate pins (proposed, each must be proven by actual tests before acceptance)
 | PostgreSQL | 18.x (image `pgvector/pgvector:0.8.7-pg18-trixie`, pin by digest at use) for test and production baseline; 19.0 deferred as too new | not yet run |
 | pgvector-go | v0.4.1, only with PA-12 embeddings | deferred |
 | Temporal | server 1.32.2 + `go.temporal.io/sdk` v1.52.0; separate persistence/visibility DBs in production, `start-dev` only for local tests | pair unverified |
-| gVisor | runsc release-20261123.2, multi-file tarball layout | not runnable on macOS host |
+| gVisor | runsc release-20261123.2 (`gvisor.tar.bz2`, aarch64 sha512 pinned in `scripts/isolation/run.sh`), platform systrap | runs in the nested dev VM (W0-04 evidence); production host and x86_64 unverified |
 | Node | 24 LTS line (upgrade host to latest v24 patch); only for future UI | unverified |
 | Real-Postgres tests | Docker container started by test harness/`make`, DSN via env; testcontainers-go v0.45.0 deferred (dependency weight) | pending |
 
@@ -37,7 +37,7 @@ Pins are candidates; dependency upgrades require compatibility evidence and inve
 
 ## Validation
 Blockers recorded, not passes:
-- B1 — W0-04 real isolation: runsc requires Linux ≥ 5.6. This host is macOS; the Docker Desktop VM (linuxkit 7.0, aarch64) may host runsc but is not the PA-23 target profile. Status blocked until measured.
+- B1 — W0-04 real isolation: runsc requires Linux ≥ 5.6. This host is macOS. W0-04 ran runsc release-20261123.2 (systrap) inside a privileged Debian container on the Docker Desktop VM (linuxkit 7.0.14, aarch64) and recorded nested dev-VM evidence ([evidence/W0-04](../../evidence/W0-04/README.md)). That VM is not the PA-23 target profile: production-host isolation remains blocked. The release ships only a same-origin `.sha512` (no signature was verified); the digest is pinned in the runner script.
 - B2 — Real Postgres: no local server; tests depend on the Docker daemon (now running).
 - B3 — Temporal server/SDK pairing and pgvector on PG18 untested; prove by W0-02 integration/replay.
 - B4 — Chromium (OD-01) deferred to PA-09/G4.
