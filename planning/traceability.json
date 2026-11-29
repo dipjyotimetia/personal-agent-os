@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline": "V3-spec-v1.1-consolidated",
-  "note": "Planned acceptance traceability only. Populate test paths, results and evidence on implementation. No pass claimed. AUD IDs map to integrated v1.1 cases.",
+  "note": "Acceptance traceability. Status stays pending unless every clause of a criterion is covered by tests that ran and passed (validate_docs allows pending/pass/fail/blocked/skipped); 'coverage: partial' marks criteria with executed passing tests that do not yet cover the full criterion. 'tests' lists file::TestName entries; 'test_path' is the primary file. W0-01d recorded evidence under evidence/W0-01. No pass claimed. AUD IDs map to integrated v1.1 cases.",
   "criteria": [
     {
       "id": "PA-01-A01",
@@ -9,11 +9,28 @@
       "gate_candidates": [
         "G0"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/policy/authorizer_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-01/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Reference authorizer and DB enum/identifier parity pass for unknown label, unknown target, zero input and stale/halted fence, with exhaustive deny-dominance. Not covered: unknown capability (PA-05 manifests, M04) and enforcement at real dispatch sinks (W0-03/W0-05). Not pass.",
+      "tests": [
+        "internal/policy/authorizer_test.go::TestPA01_A01_DenyTable",
+        "internal/policy/authorizer_test.go::TestPA01_A01_UnknownLabelDenied",
+        "internal/policy/authorizer_test.go::TestPA01_A01_StaleFenceDenied",
+        "internal/policy/authorizer_test.go::TestPA01_A01_InitialFenceHaltedDenies",
+        "internal/policy/authorizer_test.go::TestPA01_A01_MutationDisabledAfterReadOnlyResume",
+        "internal/policy/authorizer_test.go::TestPA01_A01_ZeroInputDenied",
+        "internal/policy/combine_test.go::TestPA01_A01_DenyDominanceExhaustive",
+        "internal/policy/combine_test.go::TestPA01_A01_DenyDominanceQuick",
+        "internal/contracts/labels_test.go::TestPA01_A01_UnknownLabelDenied",
+        "internal/contracts/labels_test.go::TestPA01_A01_EnumStrictText",
+        "internal/contracts/types_test.go::TestPA01_A01_StaleFence",
+        "internal/contracts/types_test.go::TestPA01_A01_UnknownTargetRejected",
+        "test/integration/constraints_test.go::TestPA01_A01_DBEnumParity",
+        "test/integration/constraints_test.go::TestPA01_A01_DBIdentifierParity"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-01-A02",
@@ -21,11 +38,16 @@
       "gate_candidates": [
         "G0"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/contracts/decode_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-01/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Forged/model-supplied principal is not decodable and is denied by the reference authorizer. Not covered: model-authored policy edit through a real API/gateway path and DB-level non-owner policy change at the service boundary (later slices). Not pass.",
+      "tests": [
+        "internal/policy/authorizer_test.go::TestPA01_A02_ForgedPrincipalDenied",
+        "internal/contracts/decode_test.go::TestPA01_A02_ForgedAdminPrincipalNotDecodable"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-01-A03",
@@ -33,11 +55,19 @@
       "gate_candidates": [
         "G0"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/policy/authorizer_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-01/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Unavailable policy and disabled/permanent gates deny in the reference authorizer; concurrent activation retains one active revision against real PostgreSQL. Not covered: \"no dispatch\" at a real dispatcher (W0-03/W0-05) and stale gate evidence binding (PA-19, M05). Not pass.",
+      "tests": [
+        "internal/policy/authorizer_test.go::TestPA01_A03_UnavailablePolicyDenied",
+        "internal/policy/authorizer_test.go::TestPA01_A03_DisabledGateDenied",
+        "internal/policy/authorizer_test.go::TestPA01_A03_PermanentGatesNeverEnable",
+        "test/integration/constraints_test.go::TestPA01_A03_OneActivePolicyRevision",
+        "test/integration/constraints_test.go::TestPA01_PermanentGatesCannotBeEnabled"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-01-A04",
@@ -45,11 +75,20 @@
       "gate_candidates": [
         "G0"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/grants_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-01/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Runtime DDL denied, passkeys/auth_sessions unreadable by worker, and cross-owner FK rejected with two synthetic owners on real PostgreSQL. Worker secret-read coverage is limited to existing M01-M03 tables; no secret-version tables exist yet (PA-11, M08). Not pass.",
+      "tests": [
+        "test/integration/grants_test.go::TestPA01_A04_RuntimeDDLDenied",
+        "test/integration/grants_test.go::TestPA01_A04_WorkerSecretReadsDenied",
+        "test/integration/grants_test.go::TestPA01_A04_BackupReadOnly",
+        "test/integration/grants_test.go::TestPA01_A04_ImmutableRowsProtected",
+        "test/integration/grants_test.go::TestPA01_A04_GrantInventory",
+        "test/integration/constraints_test.go::TestPA01_A04_AUD01_T1_CrossOwnerFKRejected"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-01-A05",
@@ -69,11 +108,29 @@
       "gate_candidates": [
         "G0"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/archtest/dag_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-01/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Interfaces compile, import DAG (with negative control), zero IDs, forged principal, invalid scope, DB cross-owner FK and missing refs pass. Not covered: \"stale gate evidence cannot activate\" (needs PA-19 evidence tables, M05) and non-owner policy change through a service path. Not pass.",
+      "tests": [
+        "internal/archtest/dag_test.go::TestAUD01_T1_ImportDAG",
+        "internal/archtest/dag_test.go::TestAUD01_T1_ImportDAGNegativeControl",
+        "internal/archtest/fixtures_test.go::TestAUD01_T1_SyntheticFixturesOnly",
+        "internal/archtest/fixtures_test.go::TestAUD01_T1_FixtureScanNegativeControl",
+        "internal/contracts/uuid_test.go::TestAUD01_T1_UUIDGenerated",
+        "internal/contracts/uuid_test.go::TestAUD01_T1_UUIDStrictParse",
+        "internal/contracts/uuid_test.go::TestAUD01_T1_ZeroUUIDRejected",
+        "internal/contracts/decode_test.go::TestAUD01_T1_DecodeStrictAcceptsValid",
+        "internal/contracts/decode_test.go::TestAUD01_T1_DecodeStrictRejects",
+        "internal/contracts/decode_test.go::TestAUD01_T1_DecodeStrictErrorsLeakNoPayload",
+        "internal/contracts/decode_test.go::TestAUD01_T1_DecodeStrictTooLarge",
+        "internal/contracts/types_test.go::TestAUD01_T1_AuthContextValidate",
+        "internal/contracts/types_test.go::TestAUD01_T1_InvalidScopeRejected",
+        "test/integration/constraints_test.go::TestPA01_A04_AUD01_T1_CrossOwnerFKRejected",
+        "test/integration/constraints_test.go::TestAUD01_T1_NegativeConstraints"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-02-A01",
@@ -257,11 +314,20 @@
         "G0",
         "G1"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/contracts/labels_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-01/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Label-join properties are exhaustive over all enum pairs at the contracts level, including missing/invalid input rejection. Not claimed pass: not yet exercised through lineage persistence or sink enforcement (W0-05, PA-04 full slice).",
+      "tests": [
+        "internal/contracts/labels_test.go::TestPA04_A01_JoinExhaustiveProperties",
+        "internal/contracts/labels_test.go::TestPA04_A01_JoinAssociative",
+        "internal/contracts/labels_test.go::TestPA04_A01_JoinSourceUnionSortedDedup",
+        "internal/contracts/labels_test.go::TestPA04_A01_JoinQuick",
+        "internal/contracts/labels_test.go::TestPA04_DeriveNeverGainsAuthority",
+        "internal/policy/authorizer_test.go::TestPA04_LabelsBoundToRule"
+      ],
+      "coverage": "partial"
     },
     {
       "id": "PA-04-A02",

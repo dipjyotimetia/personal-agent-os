@@ -16,24 +16,24 @@
         "PA-20",
         "PA-23"
       ],
-      "status": "planned",
+      "status": "in_review",
       "file": "phase-0/W0-01.md",
       "subtasks": [
         {
           "id": "W0-01a",
-          "status": "planned"
+          "status": "implemented"
         },
         {
           "id": "W0-01b",
-          "status": "planned"
+          "status": "implemented"
         },
         {
           "id": "W0-01c",
-          "status": "planned"
+          "status": "implemented"
         },
         {
           "id": "W0-01d",
-          "status": "planned"
+          "status": "implemented"
         }
       ]
     },

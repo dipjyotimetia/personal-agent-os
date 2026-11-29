@@ -37,6 +37,19 @@ python3 scripts/validate_docs.py --bootstrap
 
 This validates documentation structure, local links, acceptance IDs, manifest consistency, source references and delivery DAG. It does **not** compile Go sketches, run SQL, verify external links, prove safety or satisfy G0. The GitHub workflow runs the same validation on PRs and pushes after the repository is published.
 
+## Local development
+
+Prerequisites: Go toolchain 1.27.4 (`toolchain` directive in `go.mod`; the module language version is 1.26) and Docker (for the real PostgreSQL integration tests). Python 3.10+ for documentation validation.
+
+```sh
+make test              # unit, property and architecture tests with -race
+make test-integration  # real PostgreSQL in a throwaway pinned Docker container
+make vet fmt-check     # static checks
+make migrate           # DEV ONLY: needs PA_ADMIN_DATABASE_URL and PA_MIGRATOR_DATABASE_URL in the environment
+```
+
+DSNs come from the environment only; never commit them. Test data is synthetic ([fixtures](test/fixtures/README.md)); see [test conventions](docs/testing/conventions.md), the [migration inventory](docs/architecture/migration-inventory.md), the draft [configuration schema](config/schema.draft.json) (not loaded by any code yet) and the W0-01 [evidence index](evidence/W0-01/README.md).
+
 ## First implementation task
 
 Initialize a private repository and review the publication checklist before publishing any personal Notion URLs or architecture assumptions. Assign Codex **W0-01 only**, after reading AGENTS.md and the shared contracts. Keep all privileged feature gates disabled; use synthetic data, mock connectors and provider fixtures. Do not add application code as part of this documentation bootstrap.
