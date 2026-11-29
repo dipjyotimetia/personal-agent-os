@@ -1,0 +1,44 @@
+name: Go CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit:
+    name: Format, vet and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: go vet
+        run: |
+          go vet ./...
+          go vet -tags=integration ./...
+      - name: Unit tests (race)
+        run: go test -race -count=1 ./...
+  integration:
+    name: Real PostgreSQL integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      # The test harness starts its own throwaway container from the
+      # digest-pinned image with the runner's Docker; no secrets or external
+      # services are used. A missing Docker daemon fails the job (no skip).
+      - name: Integration tests (race)
+        run: go test -race -count=1 -tags=integration ./test/integration/...

@@ -1,6 +1,6 @@
 # Migration ownership and staged delivery
 
-Logical schema definitions live in owning PA files. No actual migration SQL in this archive. W0-01 compiles shared contracts and drafts executable Goose migration inventory. pgx/sqlc; separate Postgres app, Temporal persistence and visibility DB roles. Temporal's supported server schema tooling is separate from app Goose; verify actual versions during G0. No runtime DDL or fake substitute tables.
+Logical schema definitions live in owning PA files. No actual migration SQL in this archive. W0-01 compiles shared contracts and drafts executable Goose migration inventory. The executable M01-M03 inventory is in [migration inventory](migration-inventory.md). pgx/sqlc; separate Postgres app, Temporal persistence and visibility DB roles. Temporal's supported server schema tooling is separate from app Goose; verify actual versions during G0. No runtime DDL or fake substitute tables.
 
 | Stage | Owner slices / tables | Blocking notes |
 |---|---|---|

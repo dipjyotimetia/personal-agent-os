@@ -1,6 +1,6 @@
 # Phase 0 — Codex backlog
 
-Goal: prove the architecture on a single host with synthetic data and mock providers/connectors before enabling any real personal credentials or external mutations. No calendar estimate before actual profile. Each work item is a focused PR, evidence and stop conditions. All planned. [Machine-readable graph](../dependencies.json) · [Release gates](../release-gates.md) · [Agent rules](../../AGENTS.md).
+Goal: prove the architecture on a single host with synthetic data and mock providers/connectors before enabling any real personal credentials or external mutations. No calendar estimate before actual profile. Each work item is a focused PR, evidence and stop conditions. W0-01 is in review; W0-02 to W0-06 are planned. [Machine-readable graph](../dependencies.json) · [Release gates](../release-gates.md) · [Agent rules](../../AGENTS.md).
 
 ```mermaid
 flowchart TD
@@ -14,7 +14,7 @@ flowchart TD
 
 | Task | Objective | Prerequisites | State |
 |---|---|---|---|
-| [W0-01](W0-01.md) | Bootstrap repository, shared contracts and migration ownership | None | Planned |
+| [W0-01](W0-01.md) | Bootstrap repository, shared contracts and migration ownership | None | In review |
 | [W0-02](W0-02.md) | Temporal workflow and transactional outbox | W0-01 | Planned |
 | [W0-03](W0-03.md) | Mock broker, ledger, approvals and reconciliation | W0-01, W0-02 | Planned |
 | [W0-04](W0-04.md) | gVisor supervisor and actual network isolation | W0-01 | Planned |

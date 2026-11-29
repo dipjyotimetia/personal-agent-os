@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-agent-os.invalid/schemas/config.draft.json",
+  "title": "Personal Agent OS runtime configuration (DRAFT)",
+  "description": "DRAFT (W0-01d). NOT loaded or enforced by any code yet; no runtime reads this file. It records the intended shape so W0-02+ can implement a strict loader. Secrets are never inline: every credential-bearing value is an env or file reference. Feature gates default false; permanently-disabled gates are const false (contracts.PermanentlyDisabledGates, ADR-009). Money is integer micro-USD.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "database", "temporal", "feature_gates", "budget", "model", "halt_witness"],
+  "properties": {
+    "schema_version": {
+      "description": "Config schema version; bump on any incompatible change.",
+      "const": 1
+    },
+    "database": {
+      "type": "object",
+      "description": "One DSN reference per database role. Roles are never shared (docs/architecture/role-grants.md). The migrator identity is used only by pa-migrate, never by a running service.",
+      "additionalProperties": false,
+      "required": ["roles"],
+      "properties": {
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["migrator", "api", "worker", "broker", "supervisor", "backup"],
+          "properties": {
+            "migrator": { "$ref": "#/$defs/secretRef" },
+            "api": { "$ref": "#/$defs/secretRef" },
+            "worker": { "$ref": "#/$defs/secretRef" },
+            "broker": { "$ref": "#/$defs/secretRef" },
+            "supervisor": { "$ref": "#/$defs/secretRef" },
+            "backup": { "$ref": "#/$defs/secretRef" }
+          }
+        }
+      }
+    },
+    "temporal": {
+      "type": "object",
+      "description": "Placeholder; actual Temporal compatibility is decided in W0-02 (ADR-011 pair unverified).",
+      "additionalProperties": false,
+      "required": ["address", "namespace"],
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "host:port of the Temporal frontend. Loopback or private address only.",
+          "pattern": "^[A-Za-z0-9.-]+:[0-9]{1,5}$",
+          "default": "127.0.0.1:7233"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "default": "pa-default"
+        },
+        "tls_ca_file": { "type": "string", "description": "Path to CA bundle; a path, never PEM content.", "minLength": 1 }
+      }
+    },
+    "feature_gates": {
+      "type": "object",
+      "description": "Deployment-time view of gates. The authoritative gate state is PostgreSQL feature_gates plus verified evidence; this file can only keep a gate off, never turn one on by itself.",
+      "additionalProperties": false,
+      "properties": {
+        "payment": { "const": false, "default": false },
+        "bank": { "const": false, "default": false },
+        "employer": { "const": false, "default": false },
+        "password_manager_bulk": { "const": false, "default": false },
+        "public_sharing": { "const": false, "default": false },
+        "G1": { "type": "boolean", "default": false },
+        "G2": { "type": "boolean", "default": false },
+        "G3": { "type": "boolean", "default": false },
+        "G4": { "type": "boolean", "default": false },
+        "G5": { "type": "boolean", "default": false },
+        "G6": { "type": "boolean", "default": false }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "description": "Integer micro-USD (1 USD = 1000000). Money limits are chosen by the owner (contracts.md); defaults are zero so nothing paid can run until set.",
+      "additionalProperties": false,
+      "required": ["daily_limit_micro_usd", "outstanding_exposure_cap_micro_usd"],
+      "properties": {
+        "daily_limit_micro_usd": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "default": 0 },
+        "outstanding_exposure_cap_micro_usd": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "default": 0 },
+        "per_run_limit_micro_usd": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "default": 0 }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["global_active_slots"],
+      "properties": {
+        "global_active_slots": {
+          "type": "integer",
+          "description": "Global concurrent model slots (contracts.md default 2).",
+          "minimum": 1,
+          "maximum": 16,
+          "default": 2
+        }
+      }
+    },
+    "halt_witness": {
+      "type": "object",
+      "description": "Independent, monotonic restore/halt witness stored outside the application database (PA-20, INV-10). Startup fails closed if the witness is missing or inconsistent.",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Absolute path of the witness file on storage that is not restored with the DB.",
+          "pattern": "^/.+",
+          "default": "/var/lib/pa-witness/witness.json"
+        },
+        "key": { "$ref": "#/$defs/secretRef" }
+      }
+    }
+  },
+  "$defs": {
+    "secretRef": {
+      "description": "Reference to a secret; the secret value itself is never present in configuration. Exactly one of env or file.",
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [
+        { "required": ["env"], "not": { "required": ["file"] } },
+        { "required": ["file"], "not": { "required": ["env"] } }
+      ],
+      "properties": {
+        "env": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,63}$", "description": "Environment variable name holding the value." },
+        "file": { "type": "string", "pattern": "^/.+", "description": "Absolute path of a file (mode 0400) holding the value." }
+      }
+    }
+  }
+}
