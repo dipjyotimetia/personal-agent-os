@@ -187,3 +187,61 @@ func Bootstrap(ctx context.Context, adminDSN string) error {
 	}
 	return nil
 }
+
+// Beginner starts a transaction; satisfied by *pgxpool.Pool and *pgx.Conn.
+// Owning packages use it with InTx so they never import pgx directly.
+type Beginner interface {
+	Begin(ctx context.Context) (pgx.Tx, error)
+}
+
+var (
+	_ Beginner = (*pgxpool.Pool)(nil)
+	_ Beginner = (*pgx.Conn)(nil)
+)
+
+// InTx runs f in one transaction and commits only if f returns nil. It is
+// the single commit point: f receives the transaction as a DBTX and must not
+// commit itself (contracts.md "No nested commits"). No network I/O may be
+// performed inside f.
+func InTx(ctx context.Context, db Beginner, f func(tx DBTX) error) (err error) {
+	if db == nil {
+		return ErrNoDB
+	}
+	tx, err := db.Begin(ctx)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if err != nil {
+			_ = tx.Rollback(context.WithoutCancel(ctx))
+		}
+	}()
+	if err = f(tx); err != nil {
+		return err
+	}
+	return tx.Commit(ctx)
+}
+
+// ErrNoDB is returned when no database handle is configured.
+var ErrNoDB = errors.New("store: database not configured")
+
+// IsNoRows reports whether err is the driver's "no rows" error.
+func IsNoRows(err error) bool { return errors.Is(err, pgx.ErrNoRows) }
+
+// SQLState returns the PostgreSQL SQLSTATE of err, or "".
+func SQLState(err error) string {
+	var pe *pgconn.PgError
+	if errors.As(err, &pe) {
+		return pe.Code
+	}
+	return ""
+}
+
+// Pool is a handle that can both run statements and begin transactions
+// (*pgxpool.Pool).
+type Pool interface {
+	Beginner
+	DBTX
+}
+
+var _ Pool = (*pgxpool.Pool)(nil)

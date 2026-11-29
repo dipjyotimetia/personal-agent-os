@@ -51,10 +51,14 @@ const (
 const (
 	EventRunStart  = "run.start"
 	EventRunCancel = "run.cancel"
+	// EventApprovalWakeup is written by the PA-07 approvals service and
+	// sweeps (internal/outbox.EventApprovalWakeup); aggregate = run,
+	// subject_id = action. Relayed as SignalApprovalWakeup (W0-03).
+	EventApprovalWakeup = "action.approval_wakeup"
 )
 
 // EnvelopeSchemaVersion is the outbox envelope schema version.
-const EnvelopeSchemaVersion = 1
+const EnvelopeSchemaVersion = contracts.EnvelopeSchemaVersion
 
 // Run statuses (runs.status CHECK in 00003).
 const (

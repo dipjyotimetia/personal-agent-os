@@ -10,6 +10,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"github.com/dipjyotimetia/personal-agent-os/internal/contracts"
+	"github.com/dipjyotimetia/personal-agent-os/internal/outbox"
 	"github.com/dipjyotimetia/personal-agent-os/internal/systemstate"
 )
 
@@ -66,51 +67,23 @@ func identRe(s string) bool {
 	return true
 }
 
-// EventEnvelope is the outbox envelope (contracts.md "Event envelope").
-// It carries IDs, revision, labels and an optional payload ref; never raw
-// content or secrets.
-type EventEnvelope struct {
-	EventID       contracts.UUID          `json:"event_id"`
-	SchemaVersion int                     `json:"schema_version"`
-	OwnerID       contracts.UUID          `json:"owner_id"`
-	AggregateID   contracts.UUID          `json:"aggregate_id"`
-	Revision      int64                   `json:"revision"`
-	CorrelationID contracts.UUID          `json:"correlation_id"`
-	OccurredAt    time.Time               `json:"occurred_at"`
-	PayloadRef    *contracts.UUID         `json:"payload_ref"`
-	Labels        contracts.LabelEnvelope `json:"labels"`
-}
-
-// Validate checks structure.
-func (e EventEnvelope) Validate() error {
-	if e.EventID.Validate() != nil || e.SchemaVersion != EnvelopeSchemaVersion || e.OwnerID.Validate() != nil ||
-		e.AggregateID.Validate() != nil || e.Revision < 1 || e.CorrelationID.Validate() != nil ||
-		e.OccurredAt.IsZero() || e.Labels.Validate() != nil {
-		return ErrInvalidInput
-	}
-	if e.PayloadRef != nil && e.PayloadRef.Validate() != nil {
-		return ErrInvalidInput
-	}
-	return nil
-}
+// EventEnvelope is the shared outbox envelope (contracts.md "Event
+// envelope"). W0-03 moved the definition to internal/contracts so the
+// broker and approvals emit the same type without importing the runtime;
+// the JSON shape of existing event types is unchanged.
+type EventEnvelope = contracts.EventEnvelope
 
 // ErrHalted is returned when the system fence is halted.
 var ErrHalted = domainErr(contracts.CodeHalted, "system halted")
 
 func insertOutbox(ctx context.Context, tx pgx.Tx, eventType string, env EventEnvelope, fence contracts.Fence) error {
-	if err := env.Validate(); err != nil {
+	if err := outbox.InsertTx(ctx, tx, eventType, env, fence); err != nil {
+		if errors.Is(err, contracts.ErrInvalidEnvelope) {
+			return ErrInvalidInput
+		}
 		return err
 	}
-	body, err := json.Marshal(env)
-	if err != nil {
-		return ErrInvalidInput
-	}
-	_, err = tx.Exec(ctx, `INSERT INTO outbox (id, owner_id, event_id, event_type, schema_version, aggregate_id,
-		revision, correlation_id, envelope, restore_epoch, halt_generation)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
-		contracts.NewV7().String(), env.OwnerID.String(), env.EventID.String(), eventType, env.SchemaVersion,
-		env.AggregateID.String(), env.Revision, env.CorrelationID.String(), body, fence.RestoreEpoch, fence.HaltGeneration)
-	return err
+	return nil
 }
 
 // CreateRootRunTx inserts a queued root run and its run.start outbox event

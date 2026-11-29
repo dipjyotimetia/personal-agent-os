@@ -19,11 +19,15 @@ var expectedTables = []string{
 	// M03
 	"runs", "run_steps", "outbox", "inbox", "context_items", "provenance_edges",
 	"context_snapshots", "sink_policies", "release_grants",
+	// M04 (00005-00007, W0-03)
+	"capability_manifests", "manifest_reviews", "bot_capabilities", "capability_leases", "actions",
+	"action_attempts", "reconciliation_observations", "approvals", "webauthn_challenges", "rules", "drafts",
+	"draft_revisions", "audit_log", "audit_head",
 	// M05 (00008, W0-04)
 	"sandbox_profiles", "sandbox_leases", "sandbox_events",
 }
 
-// latestVersion is the newest embedded migration (00004-00007 reserved).
+// latestVersion is the newest embedded migration (00004 unused; 00005-00007 are M04, W0-03).
 const latestVersion = 8
 
 func appTables(t *testing.T, d *testDB) map[string]string {
@@ -73,8 +77,8 @@ func TestW0_01c_CleanMigrateIdempotent(t *testing.T) {
 		}
 		versions = append(versions, s.Version)
 	}
-	if !slices.Equal(versions, []int64{1, 2, 3, 8}) {
-		t.Fatalf("versions = %v, want [1 2 3 8]", versions)
+	if !slices.Equal(versions, []int64{1, 2, 3, 5, 6, 7, 8}) {
+		t.Fatalf("versions = %v, want [1 2 3 5 6 7 8]", versions)
 	}
 	v1, n1 := gooseVersion(t, d)
 
@@ -132,7 +136,7 @@ func TestW0_01c_DevDownGuarded(t *testing.T) {
 		t.Fatal("down migration with live data succeeded")
 	}
 	if v, _ := gooseVersion(t, d); v != 1 {
-		// M05, M03 and M02 are empty and may roll back; M01 holds the user and must refuse.
+		// M05, M04, M03 and M02 are empty and may roll back; M01 holds the user and must refuse.
 		t.Fatalf("version after refused down = %d, want 1 (M01 kept)", v)
 	}
 	if _, ok := appTables(t, d)["users"]; !ok {
