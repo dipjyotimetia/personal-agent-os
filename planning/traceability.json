@@ -1,0 +1,2489 @@
+{
+  "schema_version": 1,
+  "baseline": "V3-spec-v1.1-consolidated",
+  "note": "Planned acceptance traceability only. Populate test paths, results and evidence on implementation. No pass claimed. AUD IDs map to integrated v1.1 cases.",
+  "criteria": [
+    {
+      "id": "PA-01-A01",
+      "spec": "PA-01",
+      "gate_candidates": [
+        "G0"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-01-A02",
+      "spec": "PA-01",
+      "gate_candidates": [
+        "G0"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-01-A03",
+      "spec": "PA-01",
+      "gate_candidates": [
+        "G0"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-01-A04",
+      "spec": "PA-01",
+      "gate_candidates": [
+        "G0"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-01-A05",
+      "spec": "PA-01",
+      "gate_candidates": [
+        "G0"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-01-T1",
+      "spec": "PA-01",
+      "gate_candidates": [
+        "G0"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-02-A01",
+      "spec": "PA-02",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-02-A02",
+      "spec": "PA-02",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-02-A03",
+      "spec": "PA-02",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-02-A04",
+      "spec": "PA-02",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-02-A05",
+      "spec": "PA-02",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-02-A06",
+      "spec": "PA-02",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-02-T1",
+      "spec": "PA-02",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-03-A01",
+      "spec": "PA-03",
+      "gate_candidates": [
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-03-A02",
+      "spec": "PA-03",
+      "gate_candidates": [
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-03-A03",
+      "spec": "PA-03",
+      "gate_candidates": [
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-03-A04",
+      "spec": "PA-03",
+      "gate_candidates": [
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-03-A05",
+      "spec": "PA-03",
+      "gate_candidates": [
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-03-A06",
+      "spec": "PA-03",
+      "gate_candidates": [
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-03-T1",
+      "spec": "PA-03",
+      "gate_candidates": [
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-04-A01",
+      "spec": "PA-04",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-04-A02",
+      "spec": "PA-04",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-04-A03",
+      "spec": "PA-04",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-04-A04",
+      "spec": "PA-04",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-04-A05",
+      "spec": "PA-04",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-04-A06",
+      "spec": "PA-04",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-04-T1",
+      "spec": "PA-04",
+      "gate_candidates": [
+        "G0",
+        "G1"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-05-A01",
+      "spec": "PA-05",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-05-A02",
+      "spec": "PA-05",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-05-A03",
+      "spec": "PA-05",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-05-A04",
+      "spec": "PA-05",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-05-A05",
+      "spec": "PA-05",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-05-A06",
+      "spec": "PA-05",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-05-A07",
+      "spec": "PA-05",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-05-T1",
+      "spec": "PA-05",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-06-A01",
+      "spec": "PA-06",
+      "gate_candidates": [
+        "G0",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-06-A02",
+      "spec": "PA-06",
+      "gate_candidates": [
+        "G0",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-06-A03",
+      "spec": "PA-06",
+      "gate_candidates": [
+        "G0",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-06-A04",
+      "spec": "PA-06",
+      "gate_candidates": [
+        "G0",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-06-A05",
+      "spec": "PA-06",
+      "gate_candidates": [
+        "G0",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-06-A06",
+      "spec": "PA-06",
+      "gate_candidates": [
+        "G0",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-06-A07",
+      "spec": "PA-06",
+      "gate_candidates": [
+        "G0",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-06-T1",
+      "spec": "PA-06",
+      "gate_candidates": [
+        "G0",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-07-A01",
+      "spec": "PA-07",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-07-A02",
+      "spec": "PA-07",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-07-A03",
+      "spec": "PA-07",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-07-A04",
+      "spec": "PA-07",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-07-A05",
+      "spec": "PA-07",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-07-A06",
+      "spec": "PA-07",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-07-A07",
+      "spec": "PA-07",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-07-T1",
+      "spec": "PA-07",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-08-A01",
+      "spec": "PA-08",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-08-A02",
+      "spec": "PA-08",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-08-A03",
+      "spec": "PA-08",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-08-A04",
+      "spec": "PA-08",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-08-A05",
+      "spec": "PA-08",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-08-A06",
+      "spec": "PA-08",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-08-A07",
+      "spec": "PA-08",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-08-T1",
+      "spec": "PA-08",
+      "gate_candidates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-09-A01",
+      "spec": "PA-09",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-09-A02",
+      "spec": "PA-09",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-09-A03",
+      "spec": "PA-09",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-09-A04",
+      "spec": "PA-09",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-09-A05",
+      "spec": "PA-09",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-09-A06",
+      "spec": "PA-09",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-09-A07",
+      "spec": "PA-09",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-09-T1",
+      "spec": "PA-09",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-10-A01",
+      "spec": "PA-10",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-10-A02",
+      "spec": "PA-10",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-10-A03",
+      "spec": "PA-10",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-10-A04",
+      "spec": "PA-10",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-10-A05",
+      "spec": "PA-10",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-10-A06",
+      "spec": "PA-10",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-10-A07",
+      "spec": "PA-10",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-10-T1",
+      "spec": "PA-10",
+      "gate_candidates": [
+        "G2",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-11-A01",
+      "spec": "PA-11",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-11-A02",
+      "spec": "PA-11",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-11-A03",
+      "spec": "PA-11",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-11-A04",
+      "spec": "PA-11",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-11-A05",
+      "spec": "PA-11",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-11-A06",
+      "spec": "PA-11",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-11-A07",
+      "spec": "PA-11",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-11-T1",
+      "spec": "PA-11",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-12-A01",
+      "spec": "PA-12",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-12-A02",
+      "spec": "PA-12",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-12-A03",
+      "spec": "PA-12",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-12-A04",
+      "spec": "PA-12",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-12-A05",
+      "spec": "PA-12",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-12-A06",
+      "spec": "PA-12",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-12-A07",
+      "spec": "PA-12",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-12-T1",
+      "spec": "PA-12",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-13-A01",
+      "spec": "PA-13",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-13-A02",
+      "spec": "PA-13",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-13-A03",
+      "spec": "PA-13",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-13-A04",
+      "spec": "PA-13",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-13-A05",
+      "spec": "PA-13",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-13-A06",
+      "spec": "PA-13",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-13-T1",
+      "spec": "PA-13",
+      "gate_candidates": [
+        "G3"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-14-A01",
+      "spec": "PA-14",
+      "gate_candidates": [
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-14-A02",
+      "spec": "PA-14",
+      "gate_candidates": [
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-14-A03",
+      "spec": "PA-14",
+      "gate_candidates": [
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-14-A04",
+      "spec": "PA-14",
+      "gate_candidates": [
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-14-A05",
+      "spec": "PA-14",
+      "gate_candidates": [
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-14-A06",
+      "spec": "PA-14",
+      "gate_candidates": [
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-14-A07",
+      "spec": "PA-14",
+      "gate_candidates": [
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-14-T1",
+      "spec": "PA-14",
+      "gate_candidates": [
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-15-A01",
+      "spec": "PA-15",
+      "gate_candidates": [
+        "G0",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-15-A02",
+      "spec": "PA-15",
+      "gate_candidates": [
+        "G0",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-15-A03",
+      "spec": "PA-15",
+      "gate_candidates": [
+        "G0",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-15-A04",
+      "spec": "PA-15",
+      "gate_candidates": [
+        "G0",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-15-A05",
+      "spec": "PA-15",
+      "gate_candidates": [
+        "G0",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-15-A06",
+      "spec": "PA-15",
+      "gate_candidates": [
+        "G0",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-15-A07",
+      "spec": "PA-15",
+      "gate_candidates": [
+        "G0",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-15-T1",
+      "spec": "PA-15",
+      "gate_candidates": [
+        "G0",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-16-A01",
+      "spec": "PA-16",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-16-A02",
+      "spec": "PA-16",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-16-A03",
+      "spec": "PA-16",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-16-A04",
+      "spec": "PA-16",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-16-A05",
+      "spec": "PA-16",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-16-A06",
+      "spec": "PA-16",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-16-A07",
+      "spec": "PA-16",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-16-T1",
+      "spec": "PA-16",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-17-A01",
+      "spec": "PA-17",
+      "gate_candidates": [
+        "G0",
+        "G2"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-17-A02",
+      "spec": "PA-17",
+      "gate_candidates": [
+        "G0",
+        "G2"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-17-A03",
+      "spec": "PA-17",
+      "gate_candidates": [
+        "G0",
+        "G2"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-17-A04",
+      "spec": "PA-17",
+      "gate_candidates": [
+        "G0",
+        "G2"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-17-A05",
+      "spec": "PA-17",
+      "gate_candidates": [
+        "G0",
+        "G2"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-17-A06",
+      "spec": "PA-17",
+      "gate_candidates": [
+        "G0",
+        "G2"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-17-A07",
+      "spec": "PA-17",
+      "gate_candidates": [
+        "G0",
+        "G2"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-17-T1",
+      "spec": "PA-17",
+      "gate_candidates": [
+        "G0",
+        "G2"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-18-A01",
+      "spec": "PA-18",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-18-A02",
+      "spec": "PA-18",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-18-A03",
+      "spec": "PA-18",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-18-A04",
+      "spec": "PA-18",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-18-A05",
+      "spec": "PA-18",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-18-A06",
+      "spec": "PA-18",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-18-A07",
+      "spec": "PA-18",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-18-T1",
+      "spec": "PA-18",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-19-A01",
+      "spec": "PA-19",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-19-A02",
+      "spec": "PA-19",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-19-A03",
+      "spec": "PA-19",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-19-A04",
+      "spec": "PA-19",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-19-A05",
+      "spec": "PA-19",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-19-A06",
+      "spec": "PA-19",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-19-A07",
+      "spec": "PA-19",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-19-T1",
+      "spec": "PA-19",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-20-A01",
+      "spec": "PA-20",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-20-A02",
+      "spec": "PA-20",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-20-A03",
+      "spec": "PA-20",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-20-A04",
+      "spec": "PA-20",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-20-A05",
+      "spec": "PA-20",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-20-A06",
+      "spec": "PA-20",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-20-A07",
+      "spec": "PA-20",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-20-A08",
+      "spec": "PA-20",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-20-T1",
+      "spec": "PA-20",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-21-A01",
+      "spec": "PA-21",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-21-A02",
+      "spec": "PA-21",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-21-A03",
+      "spec": "PA-21",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-21-A04",
+      "spec": "PA-21",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-21-A05",
+      "spec": "PA-21",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-21-A06",
+      "spec": "PA-21",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-21-A07",
+      "spec": "PA-21",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-21-T1",
+      "spec": "PA-21",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-22-A01",
+      "spec": "PA-22",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-22-A02",
+      "spec": "PA-22",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-22-A03",
+      "spec": "PA-22",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-22-A04",
+      "spec": "PA-22",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-22-A05",
+      "spec": "PA-22",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-22-A06",
+      "spec": "PA-22",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-22-A07",
+      "spec": "PA-22",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-22-T1",
+      "spec": "PA-22",
+      "gate_candidates": [
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-23-A01",
+      "spec": "PA-23",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-23-A02",
+      "spec": "PA-23",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-23-A03",
+      "spec": "PA-23",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-23-A04",
+      "spec": "PA-23",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-23-A05",
+      "spec": "PA-23",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-23-A06",
+      "spec": "PA-23",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-23-A07",
+      "spec": "PA-23",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "PA-23-A08",
+      "spec": "PA-23",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    },
+    {
+      "id": "AUD-23-T1",
+      "spec": "PA-23",
+      "gate_candidates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "test_path": null,
+      "required_gate": null,
+      "evidence_ref": null,
+      "status": "pending",
+      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+    }
+  ]
+}

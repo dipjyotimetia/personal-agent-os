@@ -1,0 +1,3 @@
+# Project license pending owner approval
+
+The V3 design explicitly required the owner to approve the project license before activation. No active open-source license is granted by this documentation bundle. Apache-2.0 is a proposed option; its unmodified text, if available in the package, is only a reference under docs/licensing. The owner should select a license, add the exact license text to root LICENSE, confirm copyright/NOTICE requirements and dependency licenses, and review personal source links before publishing. Until then keep the repository private and do not accept external code contributions or represent the project as OSI-licensed.

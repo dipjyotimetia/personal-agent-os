@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "baseline": "V3-spec-v1.1-consolidated",
+  "note": "Acyclic delivery work graph. Spec contract references may be cyclic; use ports and early migrations. All work planned, not implemented.",
+  "work_items": [
+    {
+      "id": "W0-01",
+      "title": "Bootstrap repository, shared contracts and migration ownership",
+      "depends_on": [],
+      "specs": [
+        "PA-01",
+        "PA-04",
+        "PA-15",
+        "PA-16",
+        "PA-17",
+        "PA-20",
+        "PA-23"
+      ],
+      "status": "planned",
+      "file": "phase-0/W0-01.md",
+      "subtasks": [
+        {
+          "id": "W0-01a",
+          "status": "planned"
+        },
+        {
+          "id": "W0-01b",
+          "status": "planned"
+        },
+        {
+          "id": "W0-01c",
+          "status": "planned"
+        },
+        {
+          "id": "W0-01d",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "W0-02",
+      "title": "Temporal workflow and transactional outbox",
+      "depends_on": [
+        "W0-01"
+      ],
+      "specs": [
+        "PA-02",
+        "PA-03",
+        "PA-04",
+        "PA-16",
+        "PA-19",
+        "PA-23"
+      ],
+      "status": "planned",
+      "file": "phase-0/W0-02.md",
+      "subtasks": [
+        {
+          "id": "W0-02a",
+          "status": "planned"
+        },
+        {
+          "id": "W0-02b",
+          "status": "planned"
+        },
+        {
+          "id": "W0-02c",
+          "status": "planned"
+        },
+        {
+          "id": "W0-02d",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "W0-03",
+      "title": "Mock broker, ledger, approvals and reconciliation",
+      "depends_on": [
+        "W0-01",
+        "W0-02"
+      ],
+      "specs": [
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-10",
+        "PA-11",
+        "PA-19",
+        "PA-20"
+      ],
+      "status": "planned",
+      "file": "phase-0/W0-03.md",
+      "subtasks": [
+        {
+          "id": "W0-03a",
+          "status": "planned"
+        },
+        {
+          "id": "W0-03b",
+          "status": "planned"
+        },
+        {
+          "id": "W0-03c",
+          "status": "planned"
+        },
+        {
+          "id": "W0-03d",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "W0-04",
+      "title": "gVisor supervisor and actual network isolation",
+      "depends_on": [
+        "W0-01"
+      ],
+      "specs": [
+        "PA-04",
+        "PA-08",
+        "PA-09",
+        "PA-17",
+        "PA-19",
+        "PA-20",
+        "PA-23"
+      ],
+      "status": "planned",
+      "file": "phase-0/W0-04.md",
+      "subtasks": [
+        {
+          "id": "W0-04a",
+          "status": "planned"
+        },
+        {
+          "id": "W0-04b",
+          "status": "planned"
+        },
+        {
+          "id": "W0-04c",
+          "status": "planned"
+        },
+        {
+          "id": "W0-04d",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "W0-05",
+      "title": "Integrate information flow, budget, audit and kill switch",
+      "depends_on": [
+        "W0-02",
+        "W0-03",
+        "W0-04"
+      ],
+      "specs": [
+        "PA-01",
+        "PA-03",
+        "PA-04",
+        "PA-05",
+        "PA-06",
+        "PA-08",
+        "PA-18",
+        "PA-19",
+        "PA-20"
+      ],
+      "status": "planned",
+      "file": "phase-0/W0-05.md",
+      "subtasks": [
+        {
+          "id": "W0-05a",
+          "status": "planned"
+        },
+        {
+          "id": "W0-05b",
+          "status": "planned"
+        },
+        {
+          "id": "W0-05c",
+          "status": "planned"
+        },
+        {
+          "id": "W0-05d",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "W0-06",
+      "title": "Coordinated backup, isolated restore and G0 evidence",
+      "depends_on": [
+        "W0-05"
+      ],
+      "specs": [
+        "PA-02",
+        "PA-06",
+        "PA-07",
+        "PA-08",
+        "PA-17",
+        "PA-18",
+        "PA-19",
+        "PA-20",
+        "PA-23"
+      ],
+      "status": "planned",
+      "file": "phase-0/W0-06.md",
+      "subtasks": [
+        {
+          "id": "W0-06a",
+          "status": "planned"
+        },
+        {
+          "id": "W0-06b",
+          "status": "planned"
+        },
+        {
+          "id": "W0-06c",
+          "status": "planned"
+        },
+        {
+          "id": "W0-06d",
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "release_gates": [
+    {
+      "id": "G0",
+      "depends_on": [],
+      "status": "blocked_pending_evidence"
+    },
+    {
+      "id": "G1",
+      "depends_on": [
+        "G0"
+      ],
+      "status": "blocked_pending_evidence"
+    },
+    {
+      "id": "G2",
+      "depends_on": [
+        "G1"
+      ],
+      "status": "blocked_pending_evidence"
+    },
+    {
+      "id": "G3",
+      "depends_on": [
+        "G2"
+      ],
+      "status": "blocked_pending_evidence"
+    },
+    {
+      "id": "G4",
+      "depends_on": [
+        "G3"
+      ],
+      "status": "blocked_pending_evidence"
+    },
+    {
+      "id": "G5",
+      "depends_on": [
+        "G4"
+      ],
+      "status": "blocked_pending_evidence"
+    },
+    {
+      "id": "G6",
+      "depends_on": [
+        "G5"
+      ],
+      "status": "blocked_pending_evidence"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Local secrets and generated data (never commit credentials)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.agekey
+secrets.local/
+backups/
+artifacts.local/
+profiles/
+coverage/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.DS_Store

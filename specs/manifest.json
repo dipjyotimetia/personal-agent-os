@@ -1,0 +1,764 @@
+{
+  "baseline": "V3-spec-v1.1-consolidated",
+  "source_library": "https://app.notion.com/p/427d336b9d2781a8ba06df0e59b25343",
+  "source_architecture": "https://app.notion.com/p/426d336b9d2781539acad9709579079f",
+  "specifications": [
+    {
+      "id": "PA-01",
+      "title": "Architecture invariants and threat model",
+      "gates": [
+        "G0"
+      ],
+      "contract_dependencies": [],
+      "invariants": "INV-01\u201312",
+      "source_url": "https://app.notion.com/p/427d336b9d278198a239e821161ec344",
+      "audit_id": "AUD-01",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-01-A01",
+        "PA-01-A02",
+        "PA-01-A03",
+        "PA-01-A04",
+        "PA-01-A05",
+        "AUD-01-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-02",
+      "title": "Agent runtime and durable Temporal execution",
+      "gates": [
+        "G0",
+        "G1"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-04",
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-18",
+        "PA-20"
+      ],
+      "invariants": "INV-05,08,10,12",
+      "source_url": "https://app.notion.com/p/427d336b9d27811f85d6dc63f714a286",
+      "audit_id": "AUD-02",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-02-A01",
+        "PA-02-A02",
+        "PA-02-A03",
+        "PA-02-A04",
+        "PA-02-A05",
+        "PA-02-A06",
+        "AUD-02-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-03",
+      "title": "Model gateway and provider conformance",
+      "gates": [
+        "G1"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-02",
+        "PA-04",
+        "PA-18"
+      ],
+      "invariants": "INV-03,07,11",
+      "source_url": "https://app.notion.com/p/427d336b9d27818bae40d09ae0821d03",
+      "audit_id": "AUD-03",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-03-A01",
+        "PA-03-A02",
+        "PA-03-A03",
+        "PA-03-A04",
+        "PA-03-A05",
+        "PA-03-A06",
+        "AUD-03-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-04",
+      "title": "Context management and information-flow enforcement",
+      "gates": [
+        "G0",
+        "G1"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-17"
+      ],
+      "invariants": "INV-01,02,03,07,08",
+      "source_url": "https://app.notion.com/p/427d336b9d2781a98fe6c70c3fcc4f63",
+      "audit_id": "AUD-04",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-04-A01",
+        "PA-04-A02",
+        "PA-04-A03",
+        "PA-04-A04",
+        "PA-04-A05",
+        "PA-04-A06",
+        "AUD-04-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-05",
+      "title": "Capability registry and trusted action broker",
+      "gates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-04",
+        "PA-06",
+        "PA-07",
+        "PA-08",
+        "PA-11",
+        "PA-20"
+      ],
+      "invariants": "INV-01,02,04,06,07,10",
+      "source_url": "https://app.notion.com/p/427d336b9d278159a5efeb885f4a0856",
+      "audit_id": "AUD-05",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-05-A01",
+        "PA-05-A02",
+        "PA-05-A03",
+        "PA-05-A04",
+        "PA-05-A05",
+        "PA-05-A06",
+        "PA-05-A07",
+        "AUD-05-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-06",
+      "title": "Action ledger and external-effect reconciliation",
+      "gates": [
+        "G0",
+        "G4"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-02",
+        "PA-05",
+        "PA-07",
+        "PA-20"
+      ],
+      "invariants": "INV-04,05,06,10,12",
+      "source_url": "https://app.notion.com/p/427d336b9d278153827ee01f021a098d",
+      "audit_id": "AUD-06",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-06-A01",
+        "PA-06-A02",
+        "PA-06-A03",
+        "PA-06-A04",
+        "PA-06-A05",
+        "PA-06-A06",
+        "PA-06-A07",
+        "AUD-06-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-07",
+      "title": "Approval and passkey lifecycle",
+      "gates": [
+        "G0",
+        "G1",
+        "G3",
+        "G4"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-05",
+        "PA-06",
+        "PA-16",
+        "PA-20"
+      ],
+      "invariants": "INV-04,06,10",
+      "source_url": "https://app.notion.com/p/427d336b9d2781b48ec4c41e7f23cac7",
+      "audit_id": "AUD-07",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-07-A01",
+        "PA-07-A02",
+        "PA-07-A03",
+        "PA-07-A04",
+        "PA-07-A05",
+        "PA-07-A06",
+        "PA-07-A07",
+        "AUD-07-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-08",
+      "title": "Sandbox supervisor and network isolation",
+      "gates": [
+        "G0",
+        "G2",
+        "G4"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-04",
+        "PA-05",
+        "PA-17",
+        "PA-20"
+      ],
+      "invariants": "INV-02,03,07,10",
+      "source_url": "https://app.notion.com/p/427d336b9d278162bd96f59002182c28",
+      "audit_id": "AUD-08",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-08-A01",
+        "PA-08-A02",
+        "PA-08-A03",
+        "PA-08-A04",
+        "PA-08-A05",
+        "PA-08-A06",
+        "PA-08-A07",
+        "AUD-08-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-09",
+      "title": "Browser and computer-use runtime",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "contract_dependencies": [
+        "PA-04",
+        "PA-05",
+        "PA-07",
+        "PA-08",
+        "PA-11",
+        "PA-17"
+      ],
+      "invariants": "INV-02,04,06,07",
+      "source_url": "https://app.notion.com/p/427d336b9d27812f867ed03a2b3fa911",
+      "audit_id": "AUD-09",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-09-A01",
+        "PA-09-A02",
+        "PA-09-A03",
+        "PA-09-A04",
+        "PA-09-A05",
+        "PA-09-A06",
+        "PA-09-A07",
+        "AUD-09-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-10",
+      "title": "MCP connector management",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-04",
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-11"
+      ],
+      "invariants": "INV-01,03,04,05,07",
+      "source_url": "https://app.notion.com/p/427d336b9d278170b931f7b9b48a8d20",
+      "audit_id": "AUD-10",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-10-A01",
+        "PA-10-A02",
+        "PA-10-A03",
+        "PA-10-A04",
+        "PA-10-A05",
+        "PA-10-A06",
+        "PA-10-A07",
+        "AUD-10-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-11",
+      "title": "Secrets and credential isolation",
+      "gates": [
+        "G0",
+        "G1",
+        "G4"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-04",
+        "PA-05",
+        "PA-07",
+        "PA-10",
+        "PA-20"
+      ],
+      "invariants": "INV-02,07,10",
+      "source_url": "https://app.notion.com/p/427d336b9d2781f7a5dac9368bbcd179",
+      "audit_id": "AUD-11",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-11-A01",
+        "PA-11-A02",
+        "PA-11-A03",
+        "PA-11-A04",
+        "PA-11-A05",
+        "PA-11-A06",
+        "PA-11-A07",
+        "AUD-11-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-12",
+      "title": "Memory and hybrid retrieval",
+      "gates": [
+        "G3"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-03",
+        "PA-04",
+        "PA-17",
+        "PA-19",
+        "PA-20"
+      ],
+      "invariants": "INV-03,07,09",
+      "source_url": "https://app.notion.com/p/427d336b9d2781208f1fee947f983561",
+      "audit_id": "AUD-12",
+      "severity": "P1",
+      "acceptance_ids": [
+        "PA-12-A01",
+        "PA-12-A02",
+        "PA-12-A03",
+        "PA-12-A04",
+        "PA-12-A05",
+        "PA-12-A06",
+        "PA-12-A07",
+        "AUD-12-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-13",
+      "title": "Skills registry and lifecycle",
+      "gates": [
+        "G3"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-04",
+        "PA-05",
+        "PA-07",
+        "PA-12",
+        "PA-17",
+        "PA-19"
+      ],
+      "invariants": "INV-01,03,09",
+      "source_url": "https://app.notion.com/p/427d336b9d2781b4aefefb862d7ea35e",
+      "audit_id": "AUD-13",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-13-A01",
+        "PA-13-A02",
+        "PA-13-A03",
+        "PA-13-A04",
+        "PA-13-A05",
+        "PA-13-A06",
+        "AUD-13-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-14",
+      "title": "Routines and event scheduling",
+      "gates": [
+        "G5"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-02",
+        "PA-04",
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-13",
+        "PA-18",
+        "PA-20"
+      ],
+      "invariants": "INV-04,08,10,11",
+      "source_url": "https://app.notion.com/p/427d336b9d27810fbb45e7299ac7d42a",
+      "audit_id": "AUD-14",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-14-A01",
+        "PA-14-A02",
+        "PA-14-A03",
+        "PA-14-A04",
+        "PA-14-A05",
+        "PA-14-A06",
+        "PA-14-A07",
+        "AUD-14-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-15",
+      "title": "Multi-agent delegation and persona coordination",
+      "gates": [
+        "G0",
+        "G5"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-02",
+        "PA-04",
+        "PA-05",
+        "PA-07",
+        "PA-08",
+        "PA-12",
+        "PA-18"
+      ],
+      "invariants": "INV-01,02,03,08,11",
+      "source_url": "https://app.notion.com/p/427d336b9d278168b923c8aee7fceaa2",
+      "audit_id": "AUD-15",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-15-A01",
+        "PA-15-A02",
+        "PA-15-A03",
+        "PA-15-A04",
+        "PA-15-A05",
+        "PA-15-A06",
+        "PA-15-A07",
+        "AUD-15-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-16",
+      "title": "Chat, streaming, identity and user interface",
+      "gates": [
+        "G0",
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-02",
+        "PA-04",
+        "PA-07",
+        "PA-17",
+        "PA-18",
+        "PA-20"
+      ],
+      "invariants": "INV-04,06,07,10,12",
+      "source_url": "https://app.notion.com/p/427d336b9d2781a3815dc7cc5284c56e",
+      "audit_id": "AUD-16",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-16-A01",
+        "PA-16-A02",
+        "PA-16-A03",
+        "PA-16-A04",
+        "PA-16-A05",
+        "PA-16-A06",
+        "PA-16-A07",
+        "AUD-16-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-17",
+      "title": "Artifact and page management",
+      "gates": [
+        "G0",
+        "G2"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-04",
+        "PA-08",
+        "PA-20"
+      ],
+      "invariants": "INV-03,07,09,12",
+      "source_url": "https://app.notion.com/p/427d336b9d2781758455de693b798970",
+      "audit_id": "AUD-17",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-17-A01",
+        "PA-17-A02",
+        "PA-17-A03",
+        "PA-17-A04",
+        "PA-17-A05",
+        "PA-17-A06",
+        "PA-17-A07",
+        "AUD-17-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-18",
+      "title": "Observability, budgets and cost accounting",
+      "gates": [
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-02",
+        "PA-03",
+        "PA-04",
+        "PA-15",
+        "PA-16",
+        "PA-20"
+      ],
+      "invariants": "INV-03,07,11,12",
+      "source_url": "https://app.notion.com/p/427d336b9d278163a438dc16141121bc",
+      "audit_id": "AUD-18",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-18-A01",
+        "PA-18-A02",
+        "PA-18-A03",
+        "PA-18-A04",
+        "PA-18-A05",
+        "PA-18-A06",
+        "PA-18-A07",
+        "AUD-18-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-19",
+      "title": "Evaluation, replay and adversarial testing",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-02",
+        "PA-03",
+        "PA-04",
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-08",
+        "PA-12",
+        "PA-13",
+        "PA-14",
+        "PA-15",
+        "PA-16",
+        "PA-17",
+        "PA-18",
+        "PA-20"
+      ],
+      "invariants": "INV-01\u201312",
+      "source_url": "https://app.notion.com/p/427d336b9d2781cb93dce4f8320726c6",
+      "audit_id": "AUD-19",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-19-A01",
+        "PA-19-A02",
+        "PA-19-A03",
+        "PA-19-A04",
+        "PA-19-A05",
+        "PA-19-A06",
+        "PA-19-A07",
+        "AUD-19-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-20",
+      "title": "Backup, recovery, kill switch and operational safety",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-02",
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-08",
+        "PA-14",
+        "PA-17",
+        "PA-18"
+      ],
+      "invariants": "INV-05,06,07,10,12",
+      "source_url": "https://app.notion.com/p/427d336b9d2781338b5bf6dea372e87f",
+      "audit_id": "AUD-20",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-20-A01",
+        "PA-20-A02",
+        "PA-20-A03",
+        "PA-20-A04",
+        "PA-20-A05",
+        "PA-20-A06",
+        "PA-20-A07",
+        "PA-20-A08",
+        "AUD-20-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-21",
+      "title": "Personal knowledge factory integration",
+      "gates": [
+        "G6"
+      ],
+      "contract_dependencies": [
+        "PA-02",
+        "PA-04",
+        "PA-06",
+        "PA-10",
+        "PA-12",
+        "PA-13",
+        "PA-17",
+        "PA-18",
+        "PA-19"
+      ],
+      "invariants": "INV-03,07,09",
+      "source_url": "https://app.notion.com/p/427d336b9d278183bb46e5f39852cec3",
+      "audit_id": "AUD-21",
+      "severity": "P1",
+      "acceptance_ids": [
+        "PA-21-A01",
+        "PA-21-A02",
+        "PA-21-A03",
+        "PA-21-A04",
+        "PA-21-A05",
+        "PA-21-A06",
+        "PA-21-A07",
+        "AUD-21-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-22",
+      "title": "Proactive assistance and continuous learning",
+      "gates": [
+        "G6"
+      ],
+      "contract_dependencies": [
+        "PA-12",
+        "PA-13",
+        "PA-14",
+        "PA-15",
+        "PA-16",
+        "PA-18",
+        "PA-19",
+        "PA-21"
+      ],
+      "invariants": "INV-01,03,08,09,11",
+      "source_url": "https://app.notion.com/p/427d336b9d2781898d75ff6422eb9cd9",
+      "audit_id": "AUD-22",
+      "severity": "P1",
+      "acceptance_ids": [
+        "PA-22-A01",
+        "PA-22-A02",
+        "PA-22-A03",
+        "PA-22-A04",
+        "PA-22-A05",
+        "PA-22-A06",
+        "PA-22-A07",
+        "AUD-22-T1"
+      ],
+      "status": "specified"
+    },
+    {
+      "id": "PA-23",
+      "title": "Deployment and end-to-end acceptance",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "contract_dependencies": [
+        "PA-01",
+        "PA-02",
+        "PA-03",
+        "PA-04",
+        "PA-05",
+        "PA-06",
+        "PA-07",
+        "PA-08",
+        "PA-09",
+        "PA-10",
+        "PA-11",
+        "PA-12",
+        "PA-13",
+        "PA-14",
+        "PA-15",
+        "PA-16",
+        "PA-17",
+        "PA-18",
+        "PA-19",
+        "PA-20",
+        "PA-21",
+        "PA-22"
+      ],
+      "invariants": "INV-01\u201312",
+      "source_url": "https://app.notion.com/p/427d336b9d27814c8613f99f4a04052b",
+      "audit_id": "AUD-23",
+      "severity": "P0",
+      "acceptance_ids": [
+        "PA-23-A01",
+        "PA-23-A02",
+        "PA-23-A03",
+        "PA-23-A04",
+        "PA-23-A05",
+        "PA-23-A06",
+        "PA-23-A07",
+        "PA-23-A08",
+        "AUD-23-T1"
+      ],
+      "status": "specified"
+    }
+  ],
+  "export_type": "consolidated editorial export (not byte-for-byte Notion snapshot)",
+  "source_readback": {
+    "all_23_pages": "V1.1 audit correction section present; no reported truncation",
+    "library_last_edited_at": "2026-11-29T02:37:16.169Z",
+    "architecture_last_edited_at": "2026-11-29T02:11:01.639Z"
+  }
+}
