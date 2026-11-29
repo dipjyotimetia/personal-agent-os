@@ -26,7 +26,7 @@ jobs:
       - name: Unit tests (race)
         run: go test -race -count=1 ./...
   integration:
-    name: Real PostgreSQL integration tests
+    name: Real PostgreSQL and Temporal integration tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
