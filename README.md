@@ -60,5 +60,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md
 
 ## Status
 
-All specifications are **specified, not implemented**. The unresolved runtime, owner policy, credential, hardware, restore and factory compatibility decisions are listed in [open decisions](planning/open-decisions.md). No service, database, cloud resource, credentials, GitHub repository or GitHub issues have been created by this ZIP.
-# personal-agent-os
+Phase 0 (gate G0) is partially implemented; no acceptance criterion passes yet and all gates remain disabled. See the [implementation status page](docs/status.md) for work items, verified test counts, coverage by spec and blocking owner decisions. Unresolved decisions are listed in [open decisions](planning/open-decisions.md).
