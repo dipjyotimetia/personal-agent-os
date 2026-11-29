@@ -12,6 +12,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/pressly/goose/v3"
 	"github.com/pressly/goose/v3/lock"
@@ -32,7 +33,24 @@ type DBTX interface {
 var (
 	_ DBTX = (*pgx.Conn)(nil)
 	_ DBTX = pgx.Tx(nil)
+	_ DBTX = (*pgxpool.Pool)(nil)
 )
+
+// OpenPool opens a connection pool for a runtime role DSN with
+// search_path=pa (W0-04: pa-supervisor). The caller owns Close. Runtime
+// roles never get DDL; the DSN comes from the environment only.
+func OpenPool(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
+	if dsn == "" {
+		return nil, ErrNoDSN
+	}
+	cfg, err := pgxpool.ParseConfig(dsn)
+	if err != nil {
+		return nil, fmt.Errorf("store: parse DSN: %w", err)
+	}
+	cfg.ConnConfig.RuntimeParams["search_path"] = Schema
+	cfg.MaxConns = 4
+	return pgxpool.NewWithConfig(ctx, cfg)
+}
 
 const (
 	// Schema is the application schema created by migrations/bootstrap/roles.sql.

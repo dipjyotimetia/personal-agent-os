@@ -12,11 +12,15 @@ Direct candidates only, from [ADR-011](../adr/011-toolchain-and-version-pins.md)
 | Temporal server | 1.32.2 | MIT | upstream read |
 | github.com/pgvector/pgvector-go | v0.4.1 | MIT | upstream read, deferred |
 | pgvector extension | 0.8.7 | PostgreSQL License | upstream read |
-| gVisor runsc | release-20261123.2 | Apache-2.0 | upstream read |
+| gVisor runsc | release-20261123.2 | Apache-2.0 | upstream read; binary downloaded and sha512-verified by `scripts/isolation/run.sh` for dev isolation tests only, not vendored or redistributed |
 | github.com/google/uuid (test oracle only) | v1.6.0 | BSD-3-Clause | upstream read |
 | PostgreSQL | 18.x | PostgreSQL License | unverified |
 | Go toolchain | go1.27.4 | BSD-3-Clause | unverified |
 | Node.js | 24 LTS | MIT | unverified |
+
+## W0-04 dev-only test images (not shipped)
+
+The `make test-isolation` runner image (`test/isolation/Dockerfile`) is built locally from `debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0` (trixie-slim, arm64) plus Debian packages nftables 1.1.3-1 (GPL-2.0), iproute2 6.15.0-1 (GPL-2.0) and procps 2:4.0.4-9 (GPL-2.0+/LGPL); it is never pushed or distributed. No new Go module was added by W0-04 (stdlib plus existing pgx/goose only; `pgxpool` is part of pgx v5.13.0).
 
 ## Resolved Go modules in the build graph (W0-01c)
 

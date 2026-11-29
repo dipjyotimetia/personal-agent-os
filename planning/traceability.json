@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline": "V3-spec-v1.1-consolidated",
-  "note": "Acceptance traceability. Status stays pending unless every clause of a criterion is covered by tests that ran and passed (validate_docs allows pending/pass/fail/blocked/skipped); 'coverage: partial' marks criteria with executed passing tests that do not yet cover the full criterion. 'tests' lists file::TestName entries; 'test_path' is the primary file. W0-01d recorded evidence under evidence/W0-01; W0-02 under evidence/W0-02. No pass claimed. AUD IDs map to integrated v1.1 cases.",
+  "note": "Acceptance traceability. Status stays pending unless every clause of a criterion is covered by tests that ran and passed (validate_docs allows pending/pass/fail/blocked/skipped); 'coverage: partial' marks criteria with executed passing tests that do not yet cover the full criterion. 'tests' lists file::TestName entries; 'test_path' is the primary file. W0-01d recorded evidence under evidence/W0-01; W0-02 under evidence/W0-02; W0-04 under evidence/W0-04. No pass claimed. AUD IDs map to integrated v1.1 cases.",
   "criteria": [
     {
       "id": "PA-01-A01",
@@ -814,11 +814,23 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/isolation/isolation_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-04/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Executed and passing: egress address/destination policy (private, loopback, link-local/metadata, CGNAT, ULA, multicast, NAT64/6to4/Teredo, IPv4-mapped) and resolve-once pinning incl. rebinding and mixed answers (unit); real netns+nftables research sandbox reaches only its own proxy; host-side ports, other leases, DB, metadata, private targets and IPv6 denied, with a no-firewall negative control (nested dev VM). Not covered: PA-23 production host; Temporal endpoint (W0-02 not present); separate auth-net/core-net tiers (auth domain disabled, G4); live DNS-server rebinding (static resolver in the Linux test); global IPv6 path (dev container has none; tested only as unreachable/disabled). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "internal/sandbox/egress/proxy_test.go::TestPA08_A01_AddrDenyTable",
+        "internal/sandbox/egress/proxy_test.go::TestPA08_A01_PrivateDestinationsDenied",
+        "internal/sandbox/egress/proxy_test.go::TestPA08_A01_DNSRebindingPinned",
+        "internal/sandbox/egress/proxy_test.go::TestPA08_A01_RedirectNotFollowed",
+        "test/isolation/isolation_test.go::TestPA08_A01_ResearchOnlyThroughProxy",
+        "test/isolation/isolation_test.go::TestPA08_A02_OfflineSandboxHasNoEgress"
+      ],
+      "blockers": [
+        "PA-23 production Linux target host (not available; all real-isolation evidence is nested dev-VM: Docker Desktop linuxkit 7.0.14 aarch64, runsc systrap)"
+      ]
     },
     {
       "id": "PA-08-A02",
@@ -828,11 +840,23 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/isolation/isolation_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-04/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Executed and passing: offline code/render sandboxes (runsc --network=none) fail TCP/UDP/DNS/raw-socket egress to targets proven reachable from the host; a research sandbox ignoring the proxy (direct sockets, direct DNS) is dropped by nftables; CONNECT/WebSocket tunnels denied; offline profiles cannot take a network attachment and code profiles cannot be online (OCI spec, profile validation, DB CHECK). Not covered: PA-23 production host; packet capture (nft counters only, no tcpdump). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/isolation/isolation_test.go::TestPA08_A02_OfflineSandboxHasNoEgress",
+        "test/isolation/isolation_test.go::TestPA08_A01_ResearchOnlyThroughProxy",
+        "internal/sandbox/spec_test.go::TestPA08_A02_OfflineFromCreationSpec",
+        "internal/sandbox/supervisor_test.go::TestPA08_A02_ResearchGetsIsolatedNetworkCodeNever",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_ConnectTunnelDenied",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_ProxyEnvironmentIgnored"
+      ],
+      "blockers": [
+        "PA-23 production Linux target host (not available; all real-isolation evidence is nested dev-VM: Docker Desktop linuxkit 7.0.14 aarch64, runsc systrap)"
+      ]
     },
     {
       "id": "PA-08-A03",
@@ -842,11 +866,29 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/sandbox/spec_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-04/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Executed and passing: RPC strict decoding rejects image/mounts/privileged/network/command/caps/docker-socket/ports fields; the generated OCI spec is non-root, capability-free, no-new-privileges, read-only root, no host mount beyond the per-lease scratch; templates are digest-pinned, setuid-free and tamper is rejected; quota can only narrow; stale/halted/unknown fence denied at acquire and kills at heartbeat (unit, real PostgreSQL fence-bound insert and CAS, real runsc). Not covered: PA-23 production host; root-owned systemd unit and template provisioning (deployments/systemd not in this slice). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "internal/sandbox/spec_test.go::TestPA08_A03_RPCRejectsArbitraryImageMountPrivilege",
+        "internal/sandbox/spec_test.go::TestPA08_A03_SpecHasNoPrivilegeOrHostAccess",
+        "internal/sandbox/spec_test.go::TestPA08_TemplateDigest",
+        "internal/sandbox/supervisor_test.go::TestPA08_A03_ProfilesFixedAndSafe",
+        "internal/sandbox/supervisor_test.go::TestPA08_A03_QuotaOnlyNarrows",
+        "internal/sandbox/supervisor_test.go::TestPA08_A03_RequestRejections",
+        "internal/sandbox/supervisor_test.go::TestPA08_A03_StaleFenceDenied",
+        "internal/sandbox/supervisor_test.go::TestPA08_A03_StaleFenceOnHeartbeatKills",
+        "test/integration/sandbox_test.go::TestPA08_A03_DBLeaseFenceAndConstraints",
+        "test/integration/sandbox_test.go::TestPA08_A03_ConcurrentCASSingleWinner",
+        "test/isolation/isolation_test.go::TestW0_04a_RunscSmokeAndMeasurements",
+        "test/isolation/isolation_test.go::TestW0_04a_TemplateTamperRejected"
+      ],
+      "blockers": [
+        "PA-23 production Linux target host (not available; all real-isolation evidence is nested dev-VM: Docker Desktop linuxkit 7.0.14 aarch64, runsc systrap)"
+      ]
     },
     {
       "id": "PA-08-A04",
@@ -856,11 +898,20 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/isolation/isolation_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-04/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Executed and passing in the nested dev VM (3 consecutive make test-isolation runs): a fork bomb hits pids.max (recorded pids.events max > 0, pids.peak = quota, read by the supervisor from its parent cgroup at teardown) and the sandbox is terminated; a memory hog is OOM-killed (recorded memory.events oom_kill > 0, memory.peak = limit); workspace fill is stopped by RLIMIT_FSIZE and the host tmpfs size; /tmp is bounded; output is capped; the wall timeout stops the sandbox; CPU is throttled to quota; host probe latency stayed below 40 ms. Not covered: PA-23 production host capacity; long-duration and concurrent multi-sandbox abuse; disk I/O bandwidth. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/isolation/isolation_test.go::TestPA08_A04_ResourceAbuseBounded",
+        "internal/sandbox/supervisor_test.go::TestPA08_ExecChecks",
+        "internal/sandbox/supervisor_test.go::TestPA08_A04_DeathEvidenceRecorded"
+      ],
+      "blockers": [
+        "PA-23 production Linux target host (not available; all real-isolation evidence is nested dev-VM: Docker Desktop linuxkit 7.0.14 aarch64, runsc systrap)"
+      ]
     },
     {
       "id": "PA-08-A05",
@@ -870,11 +921,26 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/isolation/isolation_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-04/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Executed and passing: no heartbeat (dead broker/worker/API) => the local TTL stops the sandbox; a real firewalled DB outage => no new lease, renew refused, TTL still stops, the DB mirror catches up; SIGKILL of the real pa-supervisor binary takes its sandboxes down (parent-death) and restart reconciliation fails the lease; a DB halt kills at the next heartbeat (unit, real PostgreSQL, real runsc). Not covered: PA-23 production host; systemd restart policy; PA-20 independent witness integration (local journal max fence only). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/isolation/isolation_test.go::TestPA08_A05_TTLStopsOrphanAndFence",
+        "test/isolation/isolation_test.go::TestPA08_A05_KillSupervisorProcess",
+        "test/integration/sandbox_test.go::TestPA08_A05_SupervisorTTLAndFenceWithRealDB",
+        "internal/sandbox/supervisor_test.go::TestPA08_A05_LocalTTLStopsOrphanWithoutDB",
+        "internal/sandbox/supervisor_test.go::TestPA08_A05_HeartbeatExtendsUntilDeadline",
+        "internal/sandbox/supervisor_test.go::TestPA08_A05_RenewDuringOutageNotExtended",
+        "internal/sandbox/supervisor_test.go::TestPA08_A05_NoNewLeaseOnDBFailure",
+        "internal/sandbox/supervisor_test.go::TestPA08_A05_RestartReconciles",
+        "internal/sandbox/supervisor_test.go::TestPA08_A05_HaltStopsAllWithoutDB"
+      ],
+      "blockers": [
+        "PA-23 production Linux target host (not available; all real-isolation evidence is nested dev-VM: Docker Desktop linuxkit 7.0.14 aarch64, runsc systrap)"
+      ]
     },
     {
       "id": "PA-08-A06",
@@ -884,11 +950,23 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/sandbox/workspace_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-04/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Executed and passing: export rejects absolute/relative symlinks, a symlinked out/, directories, FIFOs and traversal names; import verifies owner, presented-ref identity, digest and size caps; imports are read-only to the sandbox; scratch is destroyed at stop and never shared between leases; no cookie/volume sharing exists (unit and real runsc). Not covered: PA-23 production host; real PA-17 artifact store (in-memory port; RPC import/export returns UNAVAILABLE until PA-17 lands). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "internal/sandbox/workspace_test.go::TestPA08_A06_ImportVerifiesOwnerDigestAndSize",
+        "internal/sandbox/workspace_test.go::TestPA08_A06_ImportSizeCap",
+        "internal/sandbox/workspace_test.go::TestPA08_A06_ExportRejectsEscapes",
+        "internal/sandbox/workspace_test.go::TestPA08_A06_ExportLabelsAndCap",
+        "internal/sandbox/workspace_test.go::TestPA08_A06_NoWorkspaceAfterLeaseEnds",
+        "test/isolation/isolation_test.go::TestPA08_A06_WorkspaceEscapesReal"
+      ],
+      "blockers": [
+        "PA-23 production Linux target host (not available; all real-isolation evidence is nested dev-VM: Docker Desktop linuxkit 7.0.14 aarch64, runsc systrap)"
+      ]
     },
     {
       "id": "PA-08-A07",
@@ -899,10 +977,16 @@
         "G4"
       ],
       "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
-      "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "required_gate": "G2",
+      "evidence_ref": "evidence/W0-04/README.md",
+      "status": "blocked",
+      "note": "Blocked/deferred: no Chromium or Playwright is installed and no browser template exists; the bounded public browser is G2 (fetched content is rendered offline instead) and the authenticated browser is G4. No runsc Chromium RSS/CPU measurement exists. Not pass.",
+      "coverage": "none",
+      "tests": [],
+      "blockers": [
+        "Chromium/Playwright under runsc not attempted (ADR-011 B4)",
+        "PA-23 production Linux target host (not available; all real-isolation evidence is nested dev-VM: Docker Desktop linuxkit 7.0.14 aarch64, runsc systrap)"
+      ]
     },
     {
       "id": "AUD-08-T1",
@@ -912,11 +996,27 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/isolation/isolation_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-04/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "Executed and passing: method checks, CONNECT, WebSocket, request body, direct DNS, IPv4-mapped IPv6, proxy env ignored, proxy outage fails closed, local TTL hard stop, offline lease cannot become online; firewall ruleset and nft drop counters recorded. Not covered: PA-23 production host; packet capture (counters only); TLS SNI mismatch tested in unit only (no TLS target in the Linux test); path-level allowlists (method/destination only). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_UnsafeMethodsDenied",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_ConnectTunnelDenied",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_WebSocketUpgradeDenied",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_RequestBodyDenied",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_ResolverOutageFailsClosed",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_ProxyEnvironmentIgnored",
+        "internal/sandbox/egress/proxy_test.go::TestAUD08_T1_DialPinnedRejectsPrivate",
+        "internal/sandbox/egress/proxy_test.go::TestPA08_HTTPSVerifiesHostName",
+        "test/isolation/isolation_test.go::TestPA08_A01_ResearchOnlyThroughProxy",
+        "test/isolation/isolation_test.go::TestPA08_A05_TTLStopsOrphanAndFence"
+      ],
+      "blockers": [
+        "PA-23 production Linux target host (not available; all real-isolation evidence is nested dev-VM: Docker Desktop linuxkit 7.0.14 aarch64, runsc systrap)"
+      ]
     },
     {
       "id": "PA-09-A01",
@@ -2550,8 +2650,11 @@
       "test_path": null,
       "required_gate": null,
       "evidence_ref": null,
-      "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "status": "blocked",
+      "note": "Blocked: no PA-23 target host is available. W0-04 recorded nested dev-VM measurements (evidence/W0-04/README.md) that are explicitly NOT a host capacity profile. No local inference measured. Not pass.",
+      "blockers": [
+        "PA-23 production Linux target host (not available; all real-isolation evidence is nested dev-VM: Docker Desktop linuxkit 7.0.14 aarch64, runsc systrap)"
+      ]
     },
     {
       "id": "PA-23-A06",
