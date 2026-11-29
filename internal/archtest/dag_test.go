@@ -4,8 +4,11 @@
 //   - no production (non-test) package depends on a test-fake package
 //     (any module package whose last path element ends in "test", e.g.
 //     policytest; a production package so named is flagged, failing closed);
-//   - every dependency is standard library or inside this module (no
-//     third-party modules in this slice);
+//   - every third-party package belongs to an approved, ADR-011-pinned
+//     module (W0-01c: pgx, goose and their transitive modules), and only
+//     approved importer packages (internal/store) import third-party code
+//     directly; internal/contracts, internal/policy and migrations stay
+//     standard-library only (transitively);
 //   - the package graph loads without errors (import cycles are reported by
 //     `go list` as package errors).
 //
@@ -40,6 +43,29 @@ type pkg struct {
 	DepsErrors []*struct{ Err string }
 }
 
+// approvedModules are the third-party modules allowed in the build graph
+// (ADR-011 pins github.com/jackc/pgx/v5 v5.13.0 and
+// github.com/pressly/goose/v3 v3.30.2; the rest are their transitive
+// modules as resolved by go mod tidy). Adding a module requires an ADR-011
+// and license inventory update.
+var approvedModules = map[string]bool{
+	"github.com/jackc/pgx/v5":         true,
+	"github.com/jackc/pgpassfile":     true,
+	"github.com/jackc/pgservicefile":  true,
+	"github.com/jackc/puddle/v2":      true,
+	"github.com/pressly/goose/v3":     true,
+	"github.com/mfridman/interpolate": true,
+	"go.uber.org/multierr":            true,
+	"golang.org/x/sync":               true,
+	"golang.org/x/text":               true,
+}
+
+// thirdPartyImporters are module packages (path relative to the module)
+// permitted to import third-party packages directly.
+var thirdPartyImporters = map[string]bool{
+	"/internal/store": true,
+}
+
 // rules returns violations for pkgs (the result of go list -deps -json).
 func rules(pkgs []pkg) []string {
 	byPath := make(map[string]pkg, len(pkgs))
@@ -58,6 +84,7 @@ func rules(pkgs []pkg) []string {
 	}
 	contracts := modulePath + "/internal/contracts"
 	policy := modulePath + "/internal/policy"
+	migrationsPkg := modulePath + "/migrations"
 
 	var v []string
 	for _, p := range pkgs {
@@ -71,15 +98,25 @@ func rules(pkgs []pkg) []string {
 			continue
 		}
 		if !inModule(p.ImportPath) {
-			v = append(v, "third-party package not allowed in this slice: "+p.ImportPath)
+			if p.Module == nil || !approvedModules[p.Module.Path] {
+				v = append(v, "third-party package not allowed in this slice: "+p.ImportPath)
+			}
 			continue
 		}
-		for _, d := range p.Deps {
-			if !isStd(d) && !inModule(d) {
-				v = append(v, p.ImportPath+": third-party dependency "+d)
+		if !thirdPartyImporters[strings.TrimPrefix(p.ImportPath, modulePath)] {
+			for _, d := range p.Imports {
+				if !isStd(d) && !inModule(d) {
+					v = append(v, p.ImportPath+": direct third-party import "+d+" (only internal/store may)")
+				}
 			}
 		}
 		switch p.ImportPath {
+		case migrationsPkg:
+			for _, d := range p.Deps {
+				if !isStd(d) {
+					v = append(v, "migrations must import only stdlib, depends on "+d)
+				}
+			}
 		case contracts:
 			for _, d := range p.Deps {
 				if !isStd(d) {
@@ -142,7 +179,7 @@ func TestAUD01_T1_ImportDAG(t *testing.T) {
 	for _, p := range pkgs {
 		found[p.ImportPath] = true
 	}
-	for _, want := range []string{"/internal/contracts", "/internal/policy", "/internal/policy/policytest"} {
+	for _, want := range []string{"/internal/contracts", "/internal/policy", "/internal/policy/policytest", "/internal/store", "/migrations"} {
 		if !found[modulePath+want] {
 			t.Fatalf("expected package %s in go list output", modulePath+want)
 		}
@@ -162,6 +199,10 @@ func TestAUD01_T1_ImportDAGNegativeControl(t *testing.T) {
 		{ImportPath: m("/internal/contracts"), Deps: []string{"fmt", "example.com/thirdparty"}},
 		{ImportPath: m("/internal/policy"), Deps: []string{"fmt", m("/internal/contracts"), m("/internal/other")}},
 		{ImportPath: m("/internal/other"), Deps: []string{"fmt"}},
+		{ImportPath: "github.com/jackc/pgx/v5", Module: &struct{ Path string }{"github.com/jackc/pgx/v5"}},
+		{ImportPath: m("/internal/sneaky"), Imports: []string{"github.com/jackc/pgx/v5"}, Deps: []string{"github.com/jackc/pgx/v5"}},
+		{ImportPath: m("/internal/store"), Imports: []string{"github.com/jackc/pgx/v5"}, Deps: []string{"github.com/jackc/pgx/v5"}},
+		{ImportPath: m("/migrations"), Deps: []string{"github.com/jackc/pgx/v5"}},
 		{ImportPath: m("/internal/policy/policytest"), Deps: []string{m("/internal/policy")}},
 		{ImportPath: m("/cmd/app"), Deps: []string{m("/internal/policy/policytest")}},
 		{ImportPath: m("/internal/cyclic"), Error: &struct{ Err string }{"import cycle not allowed"}},
@@ -173,9 +214,20 @@ func TestAUD01_T1_ImportDAGNegativeControl(t *testing.T) {
 		"internal/policy must import only stdlib+contracts, depends on " + m("/internal/other"),
 		"production package " + m("/cmd/app") + " depends on test fake " + m("/internal/policy/policytest"),
 		"import cycle not allowed",
+		m("/internal/sneaky") + ": direct third-party import github.com/jackc/pgx/v5 (only internal/store may)",
+		"migrations must import only stdlib, depends on github.com/jackc/pgx/v5",
 	} {
 		if !strings.Contains(v, want) {
 			t.Errorf("negative control: expected violation %q, got:\n%s", want, v)
+		}
+	}
+	// Approved modules and the approved importer are not flagged.
+	for _, bad := range []string{
+		"third-party package not allowed in this slice: github.com/jackc/pgx/v5",
+		m("/internal/store") + ": direct third-party import",
+	} {
+		if strings.Contains(v, bad) {
+			t.Errorf("negative control: unexpected violation %q in:\n%s", bad, v)
 		}
 	}
 	// The fake package itself may depend on production packages.
