@@ -42,6 +42,7 @@ type rtEnv struct {
 	api        *pgxpool.Pool // pa_api
 	model      *runtimetest.MockModel
 	actions    *runtimetest.Actions
+	port       runtime.ActionPort // optional override (W0-03 broker ActionPort)
 	agentQueue string
 	cfg        runtime.WorkflowConfig
 }
@@ -99,7 +100,11 @@ func setFence(t *testing.T, d *testDB, halted bool, bumpHalt int64) {
 }
 
 func (e *rtEnv) acts() *runtime.Activities {
-	return &runtime.Activities{DB: e.worker, Model: e.model, Context: runtimetest.Context{}, Actions: e.actions}
+	var port runtime.ActionPort = e.actions
+	if e.port != nil {
+		port = e.port // W0-03: real broker ActionPort
+	}
+	return &runtime.Activities{DB: e.worker, Model: e.model, Context: runtimetest.Context{}, Actions: port}
 }
 
 func (e *rtEnv) workflows() *runtime.Workflows { return &runtime.Workflows{Config: e.cfg} }
@@ -183,6 +188,7 @@ func addStats(t *runtime.DispatchStats, s runtime.DispatchStats) {
 	t.Skipped += s.Skipped
 	t.Quarantined += s.Quarantined
 	t.Released += s.Released
+	t.Signalled += s.Signalled
 }
 
 func (e *rtEnv) runStatus(id contracts.UUID) string {

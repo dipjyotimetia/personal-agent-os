@@ -22,6 +22,10 @@ Direct candidates only, from [ADR-011](../adr/011-toolchain-and-version-pins.md)
 
 The `make test-isolation` runner image (`test/isolation/Dockerfile`) is built locally from `debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0` (trixie-slim, arm64) plus Debian packages nftables 1.1.3-1 (GPL-2.0), iproute2 6.15.0-1 (GPL-2.0) and procps 2:4.0.4-9 (GPL-2.0+/LGPL); it is never pushed or distributed. No new Go module was added by W0-04 (stdlib plus existing pgx/goose only; `pgxpool` is part of pgx v5.13.0).
 
+## W0-03 (broker, ledger, approvals, reconciliation)
+
+No new Go module and no new container image: `go.mod`/`go.sum` are unchanged. The new packages (`internal/canonical`, `internal/outbox`, `internal/audit`, `internal/capabilities`, `internal/actionledger`, `internal/approvals`, `internal/reconciliation`, `internal/broker` and the test fakes `internal/approvals/approvalstest`, `internal/broker/effecttest`) use only the standard library (including `net/http/httptest` for the loopback mock effect service) and reach PostgreSQL only through `internal/store`. The RFC 8785 subset encoder and the synthetic WebAuthn-shaped verifier are local code, not vetted libraries: real passkeys (G1) need a vetted WebAuthn library and its license review. The integration test `TestW0_03_MigrationOrderMissingRefused` imports goose v3.30.2 and pgx `stdlib` directly (test code only, existing modules).
+
 ## Resolved Go modules in the build graph (W0-01c)
 
 From `go.mod`/`go list -deps ./...` after `go mod tidy` (2026-11-29). License read from the LICENSE file of the exact tagged version in the local module cache (header text matched by hand, no SBOM tool yet). The approved set is enforced by `internal/archtest` (`approvedModules`); only `internal/store` may import third-party packages directly.

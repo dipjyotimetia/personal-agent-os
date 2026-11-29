@@ -119,6 +119,7 @@ func rules(pkgs []pkg) []string {
 	policy := modulePath + "/internal/policy"
 	migrationsPkg := modulePath + "/migrations"
 	egressPkg := modulePath + "/internal/sandbox/egress"
+	canonicalPkg := modulePath + "/internal/canonical"
 
 	var v []string
 	for _, p := range pkgs {
@@ -161,6 +162,12 @@ func rules(pkgs []pkg) []string {
 			for _, d := range p.Deps {
 				if !isStd(d) {
 					v = append(v, "internal/sandbox/egress must import only stdlib, depends on "+d)
+				}
+			}
+		case canonicalPkg:
+			for _, d := range p.Deps {
+				if !isStd(d) {
+					v = append(v, "internal/canonical must import only stdlib, depends on "+d)
 				}
 			}
 		case policy:
@@ -221,7 +228,11 @@ func TestAUD01_T1_ImportDAG(t *testing.T) {
 	}
 	for _, want := range []string{"/internal/contracts", "/internal/policy", "/internal/policy/policytest", "/internal/store", "/migrations",
 		"/internal/runtime", "/internal/runtime/runtimetest", "/internal/systemstate",
-		"/internal/sandbox", "/internal/sandbox/egress", "/cmd/pa-supervisor"} {
+		"/internal/sandbox", "/internal/sandbox/egress", "/cmd/pa-supervisor",
+		// W0-03: no new third-party importer; DB access only via internal/store.
+		"/internal/canonical", "/internal/outbox", "/internal/audit", "/internal/capabilities",
+		"/internal/actionledger", "/internal/approvals", "/internal/approvals/approvalstest",
+		"/internal/reconciliation", "/internal/broker", "/internal/broker/effecttest"} {
 		if !found[modulePath+want] {
 			t.Fatalf("expected package %s in go list output", modulePath+want)
 		}
@@ -249,6 +260,9 @@ func TestAUD01_T1_ImportDAGNegativeControl(t *testing.T) {
 		{ImportPath: m("/cmd/app"), Deps: []string{m("/internal/policy/policytest")}},
 		{ImportPath: m("/internal/cyclic"), Error: &struct{ Err string }{"import cycle not allowed"}},
 		{ImportPath: m("/internal/sandbox/egress"), Deps: []string{"fmt", m("/internal/store")}},
+		{ImportPath: m("/internal/canonical"), Deps: []string{"fmt", m("/internal/contracts")}},
+		{ImportPath: m("/internal/broker"), Deps: []string{m("/internal/broker/effecttest")}},
+		{ImportPath: m("/internal/broker/effecttest"), Deps: []string{m("/internal/broker")}},
 	}
 	v := strings.Join(rules(pkgs), "\n")
 	for _, want := range []string{
@@ -260,6 +274,8 @@ func TestAUD01_T1_ImportDAGNegativeControl(t *testing.T) {
 		m("/internal/sneaky") + ": direct third-party import github.com/jackc/pgx/v5 (only internal/store may)",
 		"migrations must import only stdlib, depends on github.com/jackc/pgx/v5",
 		"internal/sandbox/egress must import only stdlib, depends on " + m("/internal/store"),
+		"internal/canonical must import only stdlib, depends on " + m("/internal/contracts"),
+		"production package " + m("/internal/broker") + " depends on test fake " + m("/internal/broker/effecttest"),
 	} {
 		if !strings.Contains(v, want) {
 			t.Errorf("negative control: expected violation %q, got:\n%s", want, v)

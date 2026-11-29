@@ -39,6 +39,24 @@ func ReadTx(ctx context.Context, db store.DBTX) (contracts.SystemState, error) {
 	return s, nil
 }
 
+// LockShareTx reads the fence as the first step of the contracts.md lock
+// order and holds a FOR SHARE row lock on the singleton until tx ends
+// (pa_fence_share(), migration 00005), so a concurrent supervisor
+// halt/restore update serializes strictly before or after the caller. tx
+// must be a transaction of pa_broker or pa_api. Fails closed.
+func LockShareTx(ctx context.Context, tx store.DBTX) (contracts.SystemState, error) {
+	var s contracts.SystemState
+	err := tx.QueryRow(ctx, `SELECT halted, mutation_enabled, halt_generation, restore_epoch, revision FROM pa_fence_share()`).
+		Scan(&s.Halted, &s.MutationEnabled, &s.HaltGeneration, &s.RestoreEpoch, &s.Revision)
+	if err != nil {
+		return contracts.SystemState{}, errors.Join(ErrUnavailable, err)
+	}
+	if s.Validate() != nil {
+		return contracts.SystemState{}, ErrUnavailable
+	}
+	return s, nil
+}
+
 // Reader implements contracts.FenceReader over a DBTX.
 type Reader struct{ DB store.DBTX }
 

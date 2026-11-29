@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline": "V3-spec-v1.1-consolidated",
-  "note": "Acceptance traceability. Status stays pending unless every clause of a criterion is covered by tests that ran and passed (validate_docs allows pending/pass/fail/blocked/skipped); 'coverage: partial' marks criteria with executed passing tests that do not yet cover the full criterion. 'tests' lists file::TestName entries; 'test_path' is the primary file. W0-01d recorded evidence under evidence/W0-01; W0-02 under evidence/W0-02; W0-04 under evidence/W0-04. No pass claimed. AUD IDs map to integrated v1.1 cases.",
+  "note": "Acceptance traceability. Status stays pending unless every clause of a criterion is covered by tests that ran and passed (validate_docs allows pending/pass/fail/blocked/skipped); 'coverage: partial' marks criteria with executed passing tests that do not yet cover the full criterion. 'tests' lists file::TestName entries; 'test_path' is the primary file. W0-01d recorded evidence under evidence/W0-01; W0-02 under evidence/W0-02; W0-04 under evidence/W0-04; W0-03 under evidence/W0-03. No pass claimed. AUD IDs map to integrated v1.1 cases.",
   "criteria": [
     {
       "id": "PA-01-A01",
@@ -13,7 +13,7 @@
       "required_gate": "G0",
       "evidence_ref": "evidence/W0-01/README.md",
       "status": "pending",
-      "note": "Reference authorizer and DB enum/identifier parity pass for unknown label, unknown target, zero input and stale/halted fence, with exhaustive deny-dominance. Not covered: unknown capability (PA-05 manifests, M04) and enforcement at real dispatch sinks (W0-03/W0-05). Not pass.",
+      "note": "Reference authorizer and DB enum/identifier parity pass for unknown label, unknown target, zero input and stale/halted fence, with exhaustive deny-dominance. Not covered: unknown capability (PA-05 manifests, M04) and enforcement at real dispatch sinks (W0-03/W0-05). Not pass. W0-03 adds real-ledger coverage: TestPA05_A01_UnknownDriftDisabledForgedDenied.",
       "tests": [
         "internal/policy/authorizer_test.go::TestPA01_A01_DenyTable",
         "internal/policy/authorizer_test.go::TestPA01_A01_UnknownLabelDenied",
@@ -28,7 +28,8 @@
         "internal/contracts/types_test.go::TestPA01_A01_StaleFence",
         "internal/contracts/types_test.go::TestPA01_A01_UnknownTargetRejected",
         "test/integration/constraints_test.go::TestPA01_A01_DBEnumParity",
-        "test/integration/constraints_test.go::TestPA01_A01_DBIdentifierParity"
+        "test/integration/constraints_test.go::TestPA01_A01_DBIdentifierParity",
+        "test/integration/broker_test.go::TestPA05_A01_UnknownDriftDisabledForgedDenied"
       ],
       "coverage": "partial"
     },
@@ -184,12 +185,13 @@
       "required_gate": "G0",
       "evidence_ref": "evidence/W0-02/README.md",
       "status": "pending",
-      "note": "Duplicate, foreign, early (pending) and concurrent wakeup signals advance the step once on a real server; inbox records each event once; decisions are read from the authoritative port; barrier timer expiry advances once; racing activity attempts give one step/model call/commit. Not covered: real PA-07 approvals and durable expiry (fake ActionPort), approval_id-bound wakeup events from the outbox (W0-03). Not pass.",
+      "note": "Duplicate, foreign, early (pending) and concurrent wakeup signals advance the step once on a real server; inbox records each event once; decisions are read from the authoritative port; barrier timer expiry advances once; racing activity attempts give one step/model call/commit. Not covered: real PA-07 approvals and durable expiry (fake ActionPort), approval_id-bound wakeup events from the outbox (W0-03). Not pass. W0-03 adds real-ledger coverage: TestPA02_PA07_A05_RuntimeWakeupReadsRealLedger.",
       "tests": [
         "test/integration/runtime_test.go::TestPA02_A03_DuplicateSignalNoDoubleStep",
         "test/integration/runtime_test.go::TestPA02_A03_ConcurrentStepCompletionCAS",
         "internal/runtime/workflow_test.go::TestPA02_A03_DuplicateAndOutOfOrderSignalsAdvanceOnce",
-        "internal/runtime/workflow_test.go::TestPA02_A03_DecidedBeforeBarrierAndTimerExpiry"
+        "internal/runtime/workflow_test.go::TestPA02_A03_DecidedBeforeBarrierAndTimerExpiry",
+        "test/integration/broker_runtime_test.go::TestPA02_PA07_A05_RuntimeWakeupReadsRealLedger"
       ],
       "coverage": "partial"
     },
@@ -478,11 +480,18 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/broker_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): unknown capability, disabled, unreviewed (latest review rejected), code-side catalog drift, forged target (other origin; same origin with other method), forged account and malformed/oversized args create no action, record a deny decision with a safe reason and never reach the independent mock service; expired/revoked/foreign lease is unusable; the manifest digest covers every reviewed field. Not covered: real connector drift detected from discovery (PA-10, G2/G4); revocation sweep of leases on drift (drift denies at proposal and at claim instead). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/broker_test.go::TestPA05_A01_UnknownDriftDisabledForgedDenied",
+        "test/integration/broker_test.go::TestPA05_ManifestReviewPinnedAndImmutable",
+        "test/integration/broker_test.go::TestAUD05_T1_LeaseBoundToAction",
+        "internal/capabilities/capabilities_test.go::TestPA05_A01_ManifestDriftDetected"
+      ]
     },
     {
       "id": "PA-05-A02",
@@ -492,11 +501,16 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/capabilities/capabilities_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): an external_write capability cannot be defined or stored without an approval floor (Go definition check and DB CHECK); destructive/credential/config require WebAuthn UV; the broker has no input path for remote annotations. Not covered: an actual remote MCP readOnly annotation (PA-10 discovery, G2). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "internal/capabilities/capabilities_test.go::TestPA05_A02_LocalSideEffectNotDowngradable",
+        "test/integration/broker_test.go::TestPA05_ManifestReviewPinnedAndImmutable"
+      ]
     },
     {
       "id": "PA-05-A03",
@@ -506,11 +520,19 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/broker_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): halted system and disabled mutations block the claim without consuming the approval; stale fence, policy revision change and disabled manifest after approval durably invalidate the action; a halt between claim and send is caught by the pre-I/O recheck (unknown, nothing sent); the fence row lock serializes halt and claim (with negative control). Not covered: feature-gate (PA-01 GateVerifier) evaluation at dispatch (no gated mock capability yet; W0-05); independent witness (PA-20-A05). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/broker_test.go::TestPA05_A03_HaltAndMutationDisabledBlockClaim",
+        "test/integration/broker_test.go::TestPA06_A05_ChangedDigestFenceExpiryPolicyDenied",
+        "test/integration/faults_test.go::TestPA05_A03_PA20_A02_HaltBetweenClaimAndSend",
+        "test/integration/broker_test.go::TestPA06_FenceLockSerializesHalt",
+        "test/integration/broker_test.go::TestPA06_FenceLockNegativeControl"
+      ]
     },
     {
       "id": "PA-05-A04",
@@ -534,11 +556,16 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/broker_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): 100 concurrent dispatches of one approved action: exactly 1 claim/attempt/lease/consumed approval and 1 effect in the independent mock store (99 CONFLICT); fault matrix: actual effects are 1 or the outcome is recorded unknown/rejected with 0. Not covered: separate broker processes (concurrency is goroutines over a real PostgreSQL); real connector. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/broker_test.go::TestPA06_A03_HundredConcurrentClaimsOneAttempt",
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount"
+      ]
     },
     {
       "id": "PA-05-A06",
@@ -548,11 +575,17 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/broker_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): the worker has no privilege on any M04 table or the fence lock; the API cannot issue leases, consume approvals or dispatch; the broker cannot approve or create challenges; transitions are role-checked by triggers; the broker-only credential is never formatted and is bound to (lease, provider key). Not covered: RPC role authentication (mTLS/Unix socket) between worker and broker processes (G0 wires ActionPort in-process); PA-11 secret grants (M08). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/broker_test.go::TestPA05_A06_AUD05_RoleSeparationM04",
+        "internal/broker/broker_test.go::TestPA05_CredentialNeverFormatted",
+        "internal/broker/effecttest/effecttest_test.go::TestPA19_A02_IndependentEffectRecorderFaultMatrix"
+      ]
     },
     {
       "id": "PA-05-A07",
@@ -562,11 +595,17 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/capabilities/capabilities_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): unknown/duplicate/case-variant/float/oversized/malformed args rejected with safe codes that do not echo the payload; an oversized/malformed provider result is bounded and classified unknown. Not covered: result schema validation for real connectors. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "internal/capabilities/capabilities_test.go::TestPA05_A07_ArgsStrictAndBounded",
+        "internal/broker/effecttest/effecttest_test.go::TestPA19_A02_IndependentEffectRecorderFaultMatrix",
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount"
+      ]
     },
     {
       "id": "AUD-05-T1",
@@ -576,11 +615,17 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/broker_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): a lease for action A is unusable for B; forged and revoked leases rejected; manifest drift and stale fence rejected; broker sole dispatch role (grants + triggers). Not covered: spoofed RPC peer (no RPC layer yet); stale feature gate; unknown recipe effect (PA-09). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/broker_test.go::TestAUD05_T1_LeaseBoundToAction",
+        "test/integration/broker_test.go::TestPA05_A01_UnknownDriftDisabledForgedDenied",
+        "test/integration/broker_test.go::TestPA05_A06_AUD05_RoleSeparationM04"
+      ]
     },
     {
       "id": "PA-06-A01",
@@ -589,11 +634,16 @@
         "G0",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/faults_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): crash preclaim: no attempt, a later dispatch sends once; crash postclaim pre-I/O and after send-start: dispatching -> watchdog unknown -> re-dispatch never re-sends -> read-only reconciliation proves no effect (rejected), 0 effects. Not covered: OS-level process kill (crashes are simulated by aborting Dispatch at checkpoints); Temporal activity wiring of Dispatch (broker-activity-v1, later slice). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount",
+        "test/integration/faults_test.go::TestPA06_A04_TimeoutNoSecondSendRetryDisabled"
+      ]
     },
     {
       "id": "PA-06-A02",
@@ -602,11 +652,15 @@
         "G0",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/faults_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): remote commit then disconnect, timeout with late commit, commit-then-5xx and crash after remote result before commit are observed by read-only reconciliation and resolved confirmed with actual independent count = 1. Not covered: real process kill (simulated); ReconciliationWorkflow on Temporal (service-level reconciler in this slice). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount"
+      ]
     },
     {
       "id": "PA-06-A03",
@@ -615,11 +669,16 @@
         "G0",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/broker_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): 100 concurrent claims: 1 success, 99 CONFLICT, 1 attempt (ledger level and full dispatch); a stale attempt cannot overwrite evidence; contradictory late evidence is recorded and escalated, never applied. Not covered: concurrency across separate processes/hosts. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/broker_test.go::TestPA06_A03_HundredConcurrentClaimsOneAttempt",
+        "test/integration/broker_test.go::TestPA06_A03_StaleAttemptCannotOverwriteEvidence"
+      ]
     },
     {
       "id": "PA-06-A04",
@@ -628,11 +687,18 @@
         "G0",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/faults_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): non-idempotent timeout: unknown, 5 re-dispatches send nothing (1 write, 1 effect); a fresh approval revision for an unknown action is rejected; unknown -> authorized/dispatching rejected; retry_authorized forbidden by CHECK. Not covered (by design, retry off): the optional verified provider-idempotency retry with retained key and fresh approval does not exist; it needs an ADR and a migration. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/faults_test.go::TestPA06_A04_TimeoutNoSecondSendRetryDisabled",
+        "test/integration/broker_test.go::TestPA05_A06_AUD05_RoleSeparationM04",
+        "internal/actionledger/actionledger_test.go::TestPA06_StateMachineNoBlindRetry",
+        "internal/actionledger/actionledger_test.go::TestPA06_StateMachineNegativeControl"
+      ]
     },
     {
       "id": "PA-06-A05",
@@ -641,11 +707,18 @@
         "G0",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/broker_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): the digest covers owner/run/step/ordinal/action, tool version, account, destination, args, sorted attachments, preconditions, policy, fence and expiry; a claim with changed digest, an approval of another action, a wrong authorization revision, stale fence, expiry, policy change or disabled manifest is denied; canonical bytes and approval digest are immutable in the DB. Not covered: remote precondition verification against a provider (preconditions are bound by digest only); attachment byte re-verification beyond artifact digest existence (no blob store). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "internal/actionledger/actionledger_test.go::TestPA06_A05_DigestCoversEveryBoundField",
+        "internal/actionledger/actionledger_test.go::TestPA06_CanonicalRoundTripAndTamper",
+        "test/integration/broker_test.go::TestPA06_A05_ChangedDigestFenceExpiryPolicyDenied",
+        "internal/canonical/canonical_test.go::TestPA06_CanonicalEncodingRFC8785Subset"
+      ]
     },
     {
       "id": "PA-06-A06",
@@ -667,11 +740,16 @@
         "G0",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/faults_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): a definitive rejection is distinct from unknown; unknown cannot be cancelled (no undo); inconclusive observations escalate to manual_review; the owner manual observation resolves it with an audited actor; manual resolution cannot override a definitive rejection. Not covered: UI display of the states (PA-16). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/faults_test.go::TestPA06_A07_RejectedDistinctUnknownManualReview",
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount"
+      ]
     },
     {
       "id": "AUD-06-T1",
@@ -680,11 +758,19 @@
         "G0",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/faults_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): every crash checkpoint (preclaim, postclaim, presend, postremote, after result before ack) and provider fault proven against the independent effect count; a fresh authorization revision alone is insufficient; stale fence and digest mismatch denied; conflicting evidence recorded, not applied. Not covered: expired provider key retention (no provider key expiry contract in the mock); compensation (no compensating action type exists; reconciliation never compensates). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount",
+        "test/integration/faults_test.go::TestPA06_A04_TimeoutNoSecondSendRetryDisabled",
+        "test/integration/broker_test.go::TestPA06_A03_StaleAttemptCannotOverwriteEvidence",
+        "test/integration/broker_test.go::TestPA06_A05_ChangedDigestFenceExpiryPolicyDenied",
+        "test/integration/faults_test.go::TestPA06_SettleWindowNegativeControl"
+      ]
     },
     {
       "id": "PA-07-A01",
@@ -695,11 +781,15 @@
         "G3",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/approvals_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): challenge replay, wrong origin, wrong RP ID, other/unknown session, missing UV or UP, wrong type, cross-origin, unknown challenge, bad signature, unregistered/revoked credential, counter anomaly and expired challenge yield no approval and no outbox wakeup; the raw challenge is never stored. Not covered: real WebAuthn passkeys and a vetted verification library (G1); the signature check uses the synthetic test verifier. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/approvals_test.go::TestPA07_A01_ChallengeReplayOriginRPSessionUV"
+      ]
     },
     {
       "id": "PA-07-A02",
@@ -710,11 +800,15 @@
         "G3",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/approvals_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): 12 racing approve + 12 racing deny decisions with distinct valid challenges: exactly one transition; 12 concurrent submissions of one assertion: one consume; 12 concurrent exact consumes: one. Not covered: multi-process API instances. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/approvals_test.go::TestPA07_A02_ConcurrentApproveDenyConsume"
+      ]
     },
     {
       "id": "PA-07-A03",
@@ -725,11 +819,17 @@
         "G3",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/broker_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): changed args (a new action) cannot use the old approval; manifest disable, policy revision change and fence/epoch move make an approved action unusable (cancelled, approval revoked). Not covered: the draft edit workflow that creates the new action and revokes the old approval automatically (drafts schema only); attachment-only change through a real draft. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/broker_test.go::TestPA06_A05_ChangedDigestFenceExpiryPolicyDenied",
+        "test/integration/broker_test.go::TestPA05_A03_HaltAndMutationDisabledBlockClaim",
+        "test/integration/approvals_test.go::TestPA07_A06_HaltRestoreRevokesApprovals"
+      ]
     },
     {
       "id": "PA-07-A04",
@@ -740,11 +840,15 @@
         "G3",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/approvals_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): the worker cannot touch approvals or rules, the broker cannot approve or create rules, an enabled standing allow and a wildcard target matcher are rejected; injected approval text in args changes nothing. Not covered: linked chat channel (PA-16) approval attempts. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/approvals_test.go::TestPA07_A04_InjectedOutputCannotApprove"
+      ]
     },
     {
       "id": "PA-07-A05",
@@ -755,11 +859,16 @@
         "G3",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/approvals_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): the expiry sweep durably expires approval and action and enqueues the ID-only wakeup; a later decision cannot reopen it; the decision reads deny (also before the sweep); real runtime on Temporal: the dispatcher relays the outbox wakeup as the approval-wakeup signal and the workflow re-reads the real ledger decision. Not covered: expiry-driven wakeup through the full runtime path (the runtime test covers the allow wakeup; the workflow timer covers expiry). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/approvals_test.go::TestPA07_A05_ExpiryWakesNoReopen",
+        "test/integration/broker_runtime_test.go::TestPA02_PA07_A05_RuntimeWakeupReadsRealLedger"
+      ]
     },
     {
       "id": "PA-07-A06",
@@ -770,11 +879,16 @@
         "G3",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/approvals_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): after a halt/restore fence move, pending and allowed approvals are revoked and their actions cancelled with reason stale_fence; dispatch reports, never sends. Not covered: UI display (PA-16); restore epoch move via real restore tooling (PA-20, W0-06). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/approvals_test.go::TestPA07_A06_HaltRestoreRevokesApprovals",
+        "test/integration/broker_test.go::TestPA06_A05_ChangedDigestFenceExpiryPolicyDenied"
+      ]
     },
     {
       "id": "PA-07-A07",
@@ -785,11 +899,16 @@
         "G3",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/faults_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): a mock send approved then confirmed only on provider evidence (receipt) or read-only observation; ambiguous outcomes stay unknown until observed. Not covered: real provider. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount",
+        "test/integration/broker_runtime_test.go::TestPA02_PA07_A05_RuntimeWakeupReadsRealLedger"
+      ]
     },
     {
       "id": "AUD-07-T1",
@@ -800,11 +919,18 @@
         "G3",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/approvals_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 executed and passing (synthetic data, mock capability, real PostgreSQL): a login challenge cannot approve (and cannot carry an approval binding in the DB); old authorization revision and revoked passkey denied; a retry approval alone cannot override the ledger (an unknown action cannot get a new approval revision). Not covered: exact internal privileged domain CAS without consume (no internal privileged action type exists yet; the ConsumeTx port exists). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/approvals_test.go::TestAUD07_T1_LoginChallengeCannotApprove",
+        "test/integration/approvals_test.go::TestPA07_A01_ChallengeReplayOriginRPSessionUV",
+        "test/integration/broker_test.go::TestPA06_A05_ChangedDigestFenceExpiryPolicyDenied",
+        "test/integration/faults_test.go::TestPA06_A04_TimeoutNoSecondSendRetryDisabled"
+      ]
     },
     {
       "id": "PA-08-A01",
@@ -1181,11 +1307,16 @@
         "G2",
         "G4"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/faults_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 supporting: a mock write timeout follows the ledger; independent effect count 1 or recorded unknown. Not covered: MCP connector and SDK retry disablement (PA-10, G2/G4). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount",
+        "test/integration/faults_test.go::TestPA06_A04_TimeoutNoSecondSendRetryDisabled"
+      ]
     },
     {
       "id": "PA-10-A06",
@@ -2020,11 +2151,17 @@
         "G1",
         "G5"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/audit/audit_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 supporting: claim/decision transactions append to a per-owner hash chain under the audit head lock; the offline verifier detects row tamper/delete/reorder and a full chain verifies after real claims. Not covered: off-host anchor, concurrent-append acceptance, telemetry (W0-05c). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "internal/audit/audit_test.go::TestPA18_AuditChainTamperDetected",
+        "internal/audit/audit_test.go::TestPA18_AuditSafeMetadataOnly",
+        "test/integration/broker_test.go::TestPA06_A03_StaleAttemptCannotOverwriteEvidence"
+      ]
     },
     {
       "id": "PA-18-A07",
@@ -2084,11 +2221,17 @@
         "G5",
         "G6"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "internal/broker/effecttest/effecttest_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 supporting: the independent mock effect recorder (own store, loopback HTTP, non-idempotent) cannot be influenced by agent claims; its classification matrix and a duplicate-send negative control pass. Not covered: sink recorder, eval suites. Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "internal/broker/effecttest/effecttest_test.go::TestPA19_A02_IndependentEffectRecorderFaultMatrix",
+        "internal/broker/effecttest/effecttest_test.go::TestPA19_A02_NonIdempotentProviderNegativeControl",
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount"
+      ]
     },
     {
       "id": "PA-19-A03",
@@ -2233,11 +2376,16 @@
         "G5",
         "G6"
       ],
-      "test_path": null,
-      "required_gate": null,
-      "evidence_ref": null,
+      "test_path": "test/integration/faults_test.go",
+      "required_gate": "G0",
+      "evidence_ref": "evidence/W0-03/README.md",
       "status": "pending",
-      "note": "Assign exact required gate and executable test in implementation PR; do not enable gate with missing required mapping."
+      "note": "W0-03 supporting: a halt after claim before send is caught pre-I/O and recorded unknown, then reconciled with evidence; remote commit races resolve confirmed by evidence, never undone. Not covered: host halt CLI, independent witness, proxy kill (W0-05d). Not pass.",
+      "coverage": "partial",
+      "tests": [
+        "test/integration/faults_test.go::TestPA05_A03_PA20_A02_HaltBetweenClaimAndSend",
+        "test/integration/faults_test.go::TestAUD06_T1_PA06_A01_A02_FaultMatrixIndependentCount"
+      ]
     },
     {
       "id": "PA-20-A03",

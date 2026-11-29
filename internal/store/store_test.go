@@ -12,8 +12,9 @@ import (
 )
 
 // TestW0_01c_MigrationInventory checks the embedded migration inventory
-// statically: stage order M01 -> M02 -> M03 -> (00004-00007 reserved for
-// other Phase 0 work items) -> M05 sandbox 00008 (W0-04), owning PA header,
+// statically: stage order M01 -> M02 -> M03 -> (00004 unused, reserved for
+// PA-02 m03b) -> M04 00005-00007 (W0-03) -> M05 sandbox 00008 (W0-04),
+// owning PA header,
 // Up and dev-only guarded Down sections.
 func TestW0_01c_MigrationInventory(t *testing.T) {
 	names, err := fs.Glob(migrations.FS, "*.sql")
@@ -24,6 +25,9 @@ func TestW0_01c_MigrationInventory(t *testing.T) {
 		"00001_m01_identity_policy_system.sql",
 		"00002_m02_bots_artifacts.sql",
 		"00003_m03_runs_outbox_lineage.sql",
+		"00005_m04_capabilities_actions.sql",
+		"00006_m04_approvals.sql",
+		"00007_m04_audit.sql",
 		"00008_m05_sandbox.sql",
 	}
 	if strings.Join(names, ",") != strings.Join(want, ",") {
@@ -36,7 +40,7 @@ func TestW0_01c_MigrationInventory(t *testing.T) {
 			t.Fatal(err)
 		}
 		s := string(b)
-		stage := []string{"-- M01", "-- M02", "-- M03", "-- M05"}[i]
+		stage := []string{"-- M01", "-- M02", "-- M03", "-- M04", "-- M04", "-- M04", "-- M05"}[i]
 		if !strings.HasPrefix(s, stage) {
 			t.Errorf("%s: header must start with %q", n, stage)
 		}

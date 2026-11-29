@@ -247,8 +247,12 @@ func insertArtifact(ctx context.Context, tx pgx.Tx, owner, runID contracts.UUID,
 	if err != nil {
 		return contracts.Ref{}, err
 	}
+	// ON CONFLICT without an arbiter (W0-03 fix): storage_key is derived
+	// from the digest and also UNIQUE, so a concurrent insert of the same
+	// blob conflicts on either index; ON CONFLICT (digest) raised 23505 on
+	// storage_key under races (flaky TestPA02_A03_ConcurrentStepCompletionCAS).
 	if _, err := tx.Exec(ctx, `INSERT INTO artifact_blobs (digest, size_bytes, storage_key, state)
-		VALUES ($1, $2, $3, 'quarantine') ON CONFLICT (digest) DO NOTHING`,
+		VALUES ($1, $2, $3, 'quarantine') ON CONFLICT DO NOTHING`,
 		d[:], len(content), "sha256/"+hex.EncodeToString(d[:])); err != nil {
 		return contracts.Ref{}, err
 	}

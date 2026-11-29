@@ -52,7 +52,7 @@ type Dispatcher struct {
 
 // DispatchStats counts outcomes of one RunOnce.
 type DispatchStats struct {
-	Claimed, Started, AlreadyStarted, Cancelled, Skipped, Quarantined, Released int
+	Claimed, Started, AlreadyStarted, Cancelled, Skipped, Quarantined, Released, Signalled int
 }
 
 type outboxRow struct {
@@ -60,6 +60,7 @@ type outboxRow struct {
 	EventType                         string
 	Fence                             contracts.Fence
 	Attempts                          int
+	SubjectID                         string // envelope subject_id (approval wakeup: action ID)
 }
 
 func (d *Dispatcher) defaults() (lease, backoff, callTimeout time.Duration, batch int, queue string) {
@@ -108,14 +109,14 @@ func (d *Dispatcher) claim(ctx context.Context, lease time.Duration, batch int) 
 	var out []outboxRow
 	err := inTx(ctx, d.DB, func(tx pgx.Tx) error {
 		rows, err := tx.Query(ctx, `SELECT id, event_id, owner_id, aggregate_id, event_type, restore_epoch,
-				halt_generation, attempts
+				halt_generation, attempts, COALESCE(envelope->>'subject_id', '')
 			FROM outbox
 			WHERE delivered_at IS NULL AND quarantined_at IS NULL AND available_at <= now()
 			  AND (lease_until IS NULL OR lease_until < now())
 			  AND event_type = ANY($1)
 			ORDER BY available_at, id
 			LIMIT $2
-			FOR UPDATE SKIP LOCKED`, []string{EventRunStart, EventRunCancel}, batch)
+			FOR UPDATE SKIP LOCKED`, []string{EventRunStart, EventRunCancel, EventApprovalWakeup}, batch)
 		if err != nil {
 			return err
 		}
@@ -123,7 +124,7 @@ func (d *Dispatcher) claim(ctx context.Context, lease time.Duration, batch int) 
 		for rows.Next() {
 			var r outboxRow
 			var id, ev, owner, agg string
-			if err := rows.Scan(&id, &ev, &owner, &agg, &r.EventType, &r.Fence.RestoreEpoch, &r.Fence.HaltGeneration, &r.Attempts); err != nil {
+			if err := rows.Scan(&id, &ev, &owner, &agg, &r.EventType, &r.Fence.RestoreEpoch, &r.Fence.HaltGeneration, &r.Attempts, &r.SubjectID); err != nil {
 				rows.Close()
 				return err
 			}
@@ -197,6 +198,8 @@ func (d *Dispatcher) process(ctx context.Context, r outboxRow, stats *DispatchSt
 		return d.cancel(ctx, r, rr, stats)
 	case EventRunStart:
 		return d.start(ctx, r, rr, stats)
+	case EventApprovalWakeup:
+		return d.wakeup(ctx, r, rr, stats)
 	}
 	stats.Quarantined++
 	return d.settle(ctx, r, settleQuarantine, 0)
@@ -270,6 +273,40 @@ func (d *Dispatcher) start(ctx context.Context, r outboxRow, rr runRow, stats *D
 	default:
 		// Temporal unavailable or start outcome unknown: keep the durable
 		// request and retry with backoff; a later start is idempotent.
+		stats.Released++
+		return errors.Join(err, d.settle(ctx, r, settleRelease, r.Attempts))
+	}
+}
+
+// wakeup relays an approval wakeup (W0-03) as the IDs-only approval-wakeup
+// signal. It confers no authority: the workflow re-reads the decision from
+// the ledger through ActionPort. A closed or missing workflow has nothing to
+// wake (delivered); a malformed subject is quarantined. Wakeups are not
+// mutations, so they are delivered regardless of the fence.
+func (d *Dispatcher) wakeup(ctx context.Context, r outboxRow, rr runRow, stats *DispatchStats) error {
+	_, _, callTimeout, _, _ := d.defaults()
+	actionID, err := contracts.ParseUUID(r.SubjectID)
+	if err != nil {
+		stats.Quarantined++
+		return d.settle(ctx, r, settleQuarantine, 0)
+	}
+	if IsTerminal(rr.status) {
+		stats.Skipped++
+		return d.settle(ctx, r, settleDelivered, 0)
+	}
+	cctx, cancel := context.WithTimeout(ctx, callTimeout)
+	defer cancel()
+	err = d.Temporal.SignalWorkflow(cctx, rr.workflowID, "", SignalApprovalWakeup,
+		ApprovalWakeup{EventID: r.EventID, ActionID: actionID})
+	var notFound *serviceerror.NotFound
+	switch {
+	case err == nil:
+		stats.Signalled++
+		return d.settle(ctx, r, settleDelivered, 0)
+	case errors.As(err, &notFound):
+		stats.Skipped++
+		return d.settle(ctx, r, settleDelivered, 0)
+	default:
 		stats.Released++
 		return errors.Join(err, d.settle(ctx, r, settleRelease, r.Attempts))
 	}
