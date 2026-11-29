@@ -25,7 +25,9 @@ Integration tests must never run in a plain `go test ./...`: they are behind the
 
 ```sh
 make test              # go test -race -count=1 ./...
-make test-integration  # go test -race -count=1 -tags=integration ./test/integration/...
+make test-integration  # go test -race -count=1 -tags=integration ./test/integration/... (PostgreSQL + Temporal)
+make test-temporal     # only the W0-02 Temporal/outbox integration tests
+make record-temporal-fixtures  # re-record synthetic replay histories (review before commit)
 make vet               # go vet (with and without the integration tag)
 make fmt-check         # fails if gofmt -l is non-empty
 make migrate           # DEV ONLY: bootstrap roles, then apply migrations
@@ -35,6 +37,12 @@ python3 scripts/validate_docs.py   # documentation and manifest validation
 ## Real PostgreSQL via Docker
 
 The harness (`test/integration/harness_test.go`) starts a throwaway container from a pinned image (`pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa`, override with `PA_TEST_PG_IMAGE`) on a random loopback port with a random in-memory password and removes it afterwards. To use an existing disposable cluster instead, set `PA_TEST_DATABASE_URL` to a superuser DSN; never point it at a database with real data. Each test creates a fresh database bootstrapped with `migrations/bootstrap/roles.sql`. DSNs and passwords come from the environment only and are never committed.
+
+## Real Temporal via Docker (W0-02)
+
+The first W0-02 test calls `needTemporal` (`test/integration/temporal_harness_test.go`), which starts a production-shaped stack, never an embedded dev server: a separate PostgreSQL container, databases `temporal` and `temporal_visibility` owned by two distinct non-superuser roles with random in-memory passwords, schema setup with `temporal-sql-tool` from the digest-pinned `temporalio/admin-tools:1.32.2`, then the digest-pinned `temporalio/server:1.32.2` with separate persistence/visibility credentials, frontend on a random loopback port, and namespace `pa-it` registered via the SDK. Each test uses its own task queues and a fresh app database whose fence is opened through the `pa_supervisor` role. Docker stats and database sizes are printed at teardown; all containers and the network are removed. A Docker failure fails the test (no skip). Override images with `PA_TEST_TEMPORAL_IMAGE` / `PA_TEST_TEMPORAL_ADMIN_IMAGE`.
+
+Replay fixtures live in `test/fixtures/temporal/` (synthetic IDs only; sticky task-queue names, which embed the host name, are rewritten when recording). `internal/runtime/replay_test.go` replays them in the plain unit suite with the recording Continue-As-New threshold; a replay failure after a workflow change means the change needs Temporal versioning, not a fixture refresh.
 
 ## Rules
 
